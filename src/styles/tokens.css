@@ -1,0 +1,35 @@
+/* Seggo brand tokens, taken from the Seggo app (crates/seggo-cli/src/assets/index.html).
+   Shared by the landing pages and the docs. Owned by task 1; other tasks only read it. */
+:root {
+  --seggo-paper: #f7f6f3;
+  --seggo-ink: #1c1f24;
+  --seggo-muted: #5f6570;
+  --seggo-card: #ffffff;
+  --seggo-line: #eceae6;
+  --seggo-line-strong: #d8d4cc;
+  --seggo-accent: #1a4f49;       /* deep teal */
+  --seggo-accent-hover: #143f3a;
+  --seggo-accent-soft: #e7f2ef;
+  --seggo-accent-tint: #f4faf8;
+  --seggo-sand: #b08a52;         /* warm accent from the logo */
+  --seggo-code-bg: #17191e;
+  --seggo-code-ink: #f3efe8;
+  --seggo-radius: 12px;
+  --seggo-max: 1120px;
+  --seggo-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --seggo-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --seggo-paper: #121614;
+    --seggo-ink: #ece8e1;
+    --seggo-muted: #a5aaa6;
+    --seggo-card: #1a1f1d;
+    --seggo-line: #2a312e;
+    --seggo-line-strong: #3a423f;
+    --seggo-accent: #7cc4b8;
+    --seggo-accent-hover: #9bcdc5;
+    --seggo-accent-soft: #1d2f2c;
+    --seggo-accent-tint: #17221f;
+  }
+}

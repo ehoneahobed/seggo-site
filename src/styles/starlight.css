@@ -1,0 +1,11 @@
+/* Starlight theme overrides so the docs match the landing page. */
+:root {
+  --sl-color-accent-low: #e7f2ef;
+  --sl-color-accent: #1a4f49;
+  --sl-color-accent-high: #143f3a;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #1d2f2c;
+  --sl-color-accent: #7cc4b8;
+  --sl-color-accent-high: #c9e7e1;
+}

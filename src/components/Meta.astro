@@ -1,0 +1,8 @@
+---
+// Task 8 owns this component: canonical URL, Open Graph and Twitter tags.
+// Base.astro already renders it inside <head>, so task 8 never edits Base.astro.
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+.DS_Store
+*.log
+# Seggo task folders (git worktrees) if created inside the repo
+.seggo-worktrees/

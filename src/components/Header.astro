@@ -1,0 +1,16 @@
+---
+// SHARED FILE: the site navigation. Task 1 owns it. Links for pages other
+// tasks build are already here, so no other task needs to edit this file.
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/docs/start/install/', label: 'Docs' },
+  { href: '/download/', label: 'Download' },
+];
+---
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Seggo</a>
+    <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </nav>
+</header>

@@ -1,0 +1,20 @@
+/* Landing page base styles. Owned by task 1 (layout); keep section styles in their components. */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--seggo-paper); color: var(--seggo-ink); font-family: var(--seggo-font); line-height: 1.6; }
+a { color: var(--seggo-accent); }
+.container { max-width: var(--seggo-max); margin: 0 auto; padding: 0 1.25rem; }
+.site-header, .site-footer { border-color: var(--seggo-line); border-style: solid; border-width: 0; }
+.site-header { border-bottom-width: 1px; }
+.site-footer { border-top-width: 1px; margin-top: 4rem; padding: 2rem 0; color: var(--seggo-muted); font-size: 0.9rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem; color: var(--seggo-ink); text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+.nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.nav ul a { color: var(--seggo-ink); text-decoration: none; }
+.nav ul a:hover { color: var(--seggo-accent); }
+.placeholder { padding: 4rem 0; }
+.placeholder h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; margin: 0 0 1rem; }
+.placeholder p { color: var(--seggo-muted); max-width: 40rem; }
+.button { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 999px; background: var(--seggo-accent); color: #fff; text-decoration: none; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--seggo-accent); outline-offset: 2px; }
