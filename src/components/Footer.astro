@@ -4,7 +4,33 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
-    <p>Seggo runs on your computer. Your history stays there. &copy; {year} Seggo.</p>
-    <p><a href="/privacy/">Privacy</a> · <a href="/docs/start/install/">Docs</a> · <a href="/download/">Download</a></p>
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Seggo</a>
+        <p>Keeps your work moving between AI coding tools. Runs on your computer. Your history stays there.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Seggo</h2>
+        <ul>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/download/">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="/docs/">Overview</a></li>
+          <li><a href="/docs/start/install/">Install</a></li>
+          <li><a href="/docs/tools/overview/">Connect your tools</a></li>
+          <li><a href="/docs/parallel/task-board/">Task board</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {year} Seggo</p>
+      <p>v0.1.0 pilot for macOS and Windows. Builds are not signed yet.</p>
+    </div>
   </div>
 </footer>
