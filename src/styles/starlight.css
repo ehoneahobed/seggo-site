@@ -1,11 +1,57 @@
-/* Starlight theme overrides so the docs match the landing page. */
+/* Starlight theme overrides so the docs match the landing page. Task 8 owns this file.
+   Colours come from src/styles/tokens.css. Starlight treats :root as dark and
+   [data-theme='light'] as light, so both are set explicitly. */
 :root {
-  --sl-color-accent-low: #e7f2ef;
-  --sl-color-accent: #1a4f49;
-  --sl-color-accent-high: #143f3a;
+  --sl-font: var(--seggo-font);
+  --sl-font-mono: var(--seggo-mono);
 }
+
+:root,
 :root[data-theme='dark'] {
   --sl-color-accent-low: #1d2f2c;
   --sl-color-accent: #7cc4b8;
   --sl-color-accent-high: #c9e7e1;
+
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ece8e1;
+  --sl-color-gray-2: #d2cec7;
+  --sl-color-gray-3: #a5aaa6;
+  --sl-color-gray-4: #6d7470;
+  --sl-color-gray-5: #3a423f;
+  --sl-color-gray-6: #1a1f1d;
+  --sl-color-black: #121614;
+
+  --sl-color-bg: #121614;
+  --sl-color-bg-nav: #121614;
+  --sl-color-bg-sidebar: #121614;
+  --sl-color-bg-inline-code: #232a27;
+  --sl-color-hairline-light: #3a423f;
+  --sl-color-hairline: #2a312e;
 }
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e7f2ef;
+  --sl-color-accent: #1a4f49;
+  --sl-color-accent-high: #143f3a;
+
+  --sl-color-white: #1c1f24;
+  --sl-color-gray-1: #262a30;
+  --sl-color-gray-2: #3a3f47;
+  --sl-color-gray-3: #5f6570;
+  --sl-color-gray-4: #8a8f96;
+  --sl-color-gray-5: #d8d4cc;
+  --sl-color-gray-6: #eceae6;
+  --sl-color-gray-7: #f3f1ed;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f7f6f3;
+  --sl-color-bg-sidebar: #f7f6f3;
+  --sl-color-bg-inline-code: #f0eee9;
+  --sl-color-hairline-light: #eceae6;
+  --sl-color-hairline: #e3e0da;
+}
+
+/* Brand touches: the site title reads like the landing header, links use the accent. */
+.site-title { font-weight: 700; letter-spacing: -0.01em; }
+.sl-markdown-content a:not(:where(.not-content *)) { text-underline-offset: 0.18em; }
