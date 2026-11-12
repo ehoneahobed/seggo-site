@@ -1,0 +1,51 @@
+---
+// Illustration: Working now strip and the task board, with made-up data. Task 2 owns this file.
+import './mock.css';
+const columns = [
+  { name: 'To do', cards: [{ title: 'Add rate limit', tool: '' }] },
+  { name: 'In progress', cards: [{ title: 'Sign-up form', tool: 'Claude Code' }, { title: 'Signup API', tool: 'Codex' }] },
+  { name: 'Needs review', cards: [{ title: 'Email check', tool: 'Cursor' }] },
+];
+---
+<div class="fmock" aria-hidden="true">
+  <div class="fmock-bar"><p>Tasks · example-app</p><span class="fmock-tag accent">2 working</span></div>
+  <div class="fmock-body">
+    <div class="warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z" /><path d="M12 10v4M12 17.5v.01" /></svg>
+      <p>Claude Code and Codex both touched <code>src/signup.ts</code></p>
+    </div>
+    <div class="board">
+      {columns.map((c) => (
+        <div class="col">
+          <p class="fmock-label">{c.name}</p>
+          {c.cards.map((card) => (
+            <div class="card">
+              <p>{card.title}</p>
+              {card.tool ? <span class="fmock-tag accent">{card.tool}</span> : <span class="free">Free to take</span>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .warn {
+    display: flex; align-items: flex-start; gap: 0.55rem; margin-bottom: 1rem; padding: 0.6rem 0.75rem;
+    border-radius: 10px; background: var(--seggo-sand-soft, #f5eee3); color: var(--seggo-sand);
+  }
+  .warn svg { flex: none; margin-top: 0.15rem; }
+  .warn p { margin: 0; color: var(--seggo-ink); font-size: 0.85rem; line-height: 1.4; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .col { display: grid; gap: 0.5rem; align-content: start; padding: 0.6rem; border-radius: 10px; background: var(--seggo-paper); }
+  .card {
+    display: grid; gap: 0.4rem; justify-items: start; padding: 0.55rem; border-radius: 8px;
+    background: var(--seggo-card); border: 1px solid var(--seggo-line);
+  }
+  .card p { margin: 0; font-weight: 600; font-size: 0.82rem; line-height: 1.3; }
+  .free { font-size: 0.72rem; color: var(--seggo-muted); }
+  @media (max-width: 420px) {
+    .board { grid-template-columns: 1fr; }
+  }
+</style>
