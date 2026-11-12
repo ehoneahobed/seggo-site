@@ -1,11 +1,11 @@
 ---
 // Task 8 owns this component: canonical URL, Open Graph and Twitter tags.
 // Base.astro already renders it inside <head>, so task 8 never edits Base.astro.
-// The site URL comes from `site` in astro.config.mjs (still a placeholder).
+// The site URL comes from `site` in astro.config.mjs (the live address).
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 
-const site = Astro.site ?? new URL('https://seggo.example');
+const site = Astro.site ?? new URL('https://seggo.vercel.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL('/og.png', site).href;
 const imageAlt = 'Seggo: keep your work moving between AI tools.';

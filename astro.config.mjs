@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// TODO(obed): replace with the real domain once you pick one. Canonical URLs,
-// social tags, robots.txt and the sitemap all read it from here.
-const SITE = 'https://seggo.example';
+// The live site address. Canonical URLs, social tags, robots.txt and the
+// sitemap all read it from here. Change it here if you add a custom domain.
+const SITE = 'https://seggo.vercel.app';
 
 // Shared social image, also used by the landing pages (src/components/Meta.astro).
 const OG_IMAGE = new URL('/og.png', SITE).href;
