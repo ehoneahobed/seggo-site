@@ -49,5 +49,5 @@ The handoff appears under **Threads** for that project in Seggo.
 - If your `CLAUDE.md` is a link to `AGENTS.md`, Seggo won't write through the
   link. Turn on **Codex** for that project to add the section to the real
   `AGENTS.md`.
-- That `.claude.json` moves with `CLAUDE_CONFIG_DIR` is assumed by Seggo, not
-  yet confirmed.
+- If you set `CLAUDE_CONFIG_DIR`, Seggo expects `.claude.json` to move with
+  it. We haven't confirmed this yet. If it doesn't work, tell us at [contact@bozomalabs.com](mailto:contact@bozomalabs.com).

@@ -111,8 +111,8 @@ statuses means a live connection.
 - Tools change where and how they store things without notice. Seggo keeps
   unknown records instead of dropping them, but a new format may need a
   Seggo update.
-- Seggo's docs confirm Claude Code's settings file. The settings files for
-  the other tools haven't all been checked against each tool's current
-  documentation yet. If a tool reads a different file, it won't see Seggo,
-  and turning it off still removes what was added.
+- We've confirmed Claude Code's settings file. For the other tools, we
+  haven't confirmed every settings file yet. If a tool doesn't see Seggo,
+  tell us at [contact@bozomalabs.com](mailto:contact@bozomalabs.com).
+  Turning a tool off still removes what Seggo added.
 - Secret masking is on by default and best-effort, not perfect.

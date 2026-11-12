@@ -42,6 +42,10 @@ Open either task and choose **Progress**. Checkpoints show completed work, what 
 
 Finished tasks move to **Needs review**. Read the summary, changed files and latest checkpoint. Preview the app or run its tests in the task folder.
 
-When the form task is ready, choose **Ready to merge**, review the proposed action and confirm it. Then repeat for the tests. If the second branch conflicts with the first, keep its worktree, resolve the conflict there and review again.
+When the form task looks good, open **Ready to merge**. Find its row under **Ready to merge** and choose **Merge into main**. Then do the same for the tests. If the second branch conflicts with the first, Seggo won't merge it. Resolve the conflict in that task's folder, commit, and try again.
 
-Seggo never pushes and never deletes unmerged work. It merges only after you preview and confirm.
+## 7. Tidy up
+
+Both rows now sit under **Already merged**. Choose **Clean up merged folders…**, check the list of folders it will remove and keep, and confirm. Seggo only removes folders whose branch is fully merged and has nothing uncommitted.
+
+Seggo never pushes. When you're happy with main, push it yourself.

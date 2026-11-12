@@ -1,6 +1,6 @@
 ---
 title: Task folders and review
-description: Keep parallel changes separate, then preview them before merging.
+description: Keep parallel changes separate, review them, then merge each one into main yourself.
 sidebar:
   order: 3
 ---
@@ -21,13 +21,26 @@ When **Finished work needs review** is on, completed tasks wait in **Needs revie
 
 - approve the task;
 - request changes with a note;
-- ask another tool to review it;
-- choose **Ready to merge** when you are ready to bring it back.
+- ask another tool to review it.
 
 Another tool may comment, approve or request changes. It cannot review its own work. Its approval may still wait for your confirmation, depending on Project settings.
 
-## Ready to merge is your decision
+## The Ready to merge page
 
-**Ready to merge** shows the proposed Git action for you to preview. Seggo merges only after you confirm. A successful merge marks the task Done and can unblock dependent tasks.
+Open a project and choose **Ready to merge**. It's a list with one row per task branch, in three groups:
 
-Seggo never pushes. It never deletes unmerged work. Merging remains your action even when tools may mark tasks Done or review one another.
+- **Ready to merge (N)**: branches with commits that aren't in main yet. Each row shows the task, how many commits and files it adds, and whether it merges cleanly. Choose **Merge into main** to bring that task's work back. The row's **⋯** menu has **Remove its folder…** if you want to drop the task folder.
+- **No commits yet (N)**: task folders where no tool has committed anything yet. There's nothing to merge.
+- **Already merged (N)**: branches whose work is already in main. This group is collapsed. Each row has **Remove folder…**.
+
+A successful merge marks the task Done and can unblock tasks that depend on it. If a branch conflicts with main, Seggo doesn't merge it. Resolve the conflict in that task's folder, commit, and come back.
+
+## Clean up merged folders
+
+Task folders stay on your computer after their work is merged. In **Already merged**, choose **Clean up merged folders…** to tidy them away.
+
+Before anything happens, Seggo shows exactly which folders it will remove and which it will keep. It only removes a folder when its branch is fully merged into main and the folder has nothing uncommitted. It never deletes unmerged work and never forces a removal. Each cleanup is logged in **What Seggo changed**.
+
+## Merging is always your call
+
+Seggo never pushes. Merging happens only when you click **Merge into main**, even when tools may mark tasks Done or review one another. When you're ready to share the work, push main yourself.

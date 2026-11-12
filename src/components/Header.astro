@@ -4,7 +4,7 @@
 const links = [
   { href: '/#features', label: 'Features' },
   { href: '/privacy/', label: 'Privacy' },
-  { href: '/docs/start/install/', label: 'Docs' },
+  { href: '/docs/', label: 'Docs' },
 ];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
@@ -22,7 +22,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
         <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
       ))}
       <li class="nav-cta">
-        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Download</a>
+        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Join the pilot</a>
       </li>
     </ul>
   </nav>

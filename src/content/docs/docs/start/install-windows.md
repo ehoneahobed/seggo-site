@@ -20,7 +20,7 @@ Download `SHA256SUMS` too if you can.
 
 ## 2. Extract
 
-In File Explorer, right-click the zip, choose **Extract All...**, then
+In File Explorer, right-click the zip, choose **Extract All…**, then
 **Extract**.
 
 ## 3. Run the installer

@@ -36,7 +36,8 @@ To use the same folder every time, set `export_root = "/path"` in Seggo's
 settings file (`config.toml`), or the `SEGGO_EXPORT_ROOT` environment
 variable.
 
-<!-- TODO(obed): is there an import button in the app, or is this CLI only? -->
+Importing is done from a terminal only. The app shows you the command to
+run, but there's no import button.
 
 ## Markdown format
 

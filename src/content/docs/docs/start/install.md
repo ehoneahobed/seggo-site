@@ -12,8 +12,9 @@ administrator rights.
 
 - A Mac (Apple Silicon or Intel) or a Windows PC.
 - The pilot package for your computer. The pilot is shared privately, so
-  you get it from the person who invited you, not from a public link.
-  <!-- TODO(obed): replace with the real way to request pilot access. -->
+  there's no public link. To ask for access, email
+  [contact@bozomalabs.com](mailto:contact@bozomalabs.com?subject=Seggo%20pilot%20access)
+  and say whether you use a Mac or Windows.
 - At least one AI tool you already use, such as Claude Code or Codex.
 
 ## Which file to download

@@ -12,7 +12,7 @@
   --seggo-accent-soft: #e7f2ef;
   --seggo-accent-tint: #f4faf8;
   --seggo-on-accent: #ffffff;    /* text on an accent background */
-  --seggo-sand: #b08a52;         /* warm accent from the logo */
+  --seggo-sand: #7f6136;         /* warm accent from the logo, darkened so text passes 4.5:1 */
   --seggo-sand-soft: #f5eee3;
   --seggo-code-bg: #17191e;
   --seggo-code-ink: #f3efe8;

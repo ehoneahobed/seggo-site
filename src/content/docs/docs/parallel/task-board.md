@@ -36,10 +36,8 @@ The tool should mark the task In progress when it starts and save checkpoints wh
 
 In **Project settings**, **Finished work needs review** is on by default. A tool that finishes moves the task to Needs review. You can approve it or request changes with a note.
 
-Turn that setting off to let tools mark work as Done. This changes review status only. It never gives a tool permission to merge or push.
+Turn it off if you want tools to mark finished work as Done themselves. That only changes the review step. Tools still can't merge or push.
 
-This is the project control for **Let tools mark work as done**. Turn **Finished work needs review** back on when you want every completed task to stop in Needs review.
+The optional **When a tool finishes a task, let it take the next one** setting is off by default. When it's on, a tool that finishes and asks Seggo can take another task. It never wakes an idle tool. You can limit how many tasks it takes in a row and set overrides per tool.
 
-The optional **When a tool finishes a task, let it take the next one** setting lets a tool take another task when it finishes and asks Seggo. It does not wake an idle tool. You can limit how many tasks it takes in a row and set overrides per tool.
-
-Next, learn how [task folders and Ready to merge](/docs/parallel/task-folders/) keep parallel changes separate.
+Next, learn how [task folders and the Ready to merge page](/docs/parallel/task-folders/) keep parallel changes separate.

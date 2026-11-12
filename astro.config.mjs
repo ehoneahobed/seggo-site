@@ -18,7 +18,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     starlight({
-      title: 'Seggo docs',
+      title: 'Seggo',
       logo: { src: './src/assets/logo.svg', replacesTitle: false },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
@@ -34,11 +34,13 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'twitter:image', content: OG_IMAGE } },
         { tag: 'meta', attrs: { name: 'twitter:image:alt', content: OG_ALT } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'meta', attrs: { property: 'og:locale', content: 'en_GB' } },
       ],
       sidebar: [
         { label: 'Get started', items: [{ autogenerate: { directory: 'docs/start' } }] },
         { label: 'Connect your tools', items: [{ autogenerate: { directory: 'docs/tools' } }] },
         { label: 'Work in parallel', items: [{ autogenerate: { directory: 'docs/parallel' } }] },
+        { label: 'Join the pilot', link: '/download/' },
       ],
     }),
   ],

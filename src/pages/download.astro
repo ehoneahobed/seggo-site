@@ -19,11 +19,10 @@ import PlatformCard from '../components/download/PlatformCard.astro';
 
       <div class="access">
         <div>
-          <p class="access-title">The pilot is shared privately. Ask Obed for access.</p>
-          <p class="access-note">You'll get the package for your computer from the person who invited you. There are no public download links yet.</p>
+          <p class="access-title">The pilot is shared privately. Ask us for access.</p>
+          <p class="access-note">Email <a href="mailto:contact@bozomalabs.com?subject=Seggo%20pilot%20access&amp;body=Hi%2C%20I%27d%20like%20to%20try%20the%20Seggo%20pilot.%0A%0AMy%20computer%3A%20Mac%20or%20Windows%3F%0AThe%20AI%20tools%20I%20use%3A%20">contact@bozomalabs.com</a> and say whether you use a Mac or Windows. We'll send you the package for your computer. There are no public download links yet.</p>
         </div>
-        <!-- TODO(obed): replace href="#" with the real way to request access (for example a mailto: link). -->
-        <a class="button" href="#" data-todo="request-access">Ask for access</a>
+        <a class="button" href="mailto:contact@bozomalabs.com?subject=Seggo%20pilot%20access&amp;body=Hi%2C%20I%27d%20like%20to%20try%20the%20Seggo%20pilot.%0A%0AMy%20computer%3A%20Mac%20or%20Windows%3F%0AThe%20AI%20tools%20I%20use%3A%20">Ask for access</a>
       </div>
 
       <nav class="os-jump" aria-label="Choose your computer">
@@ -75,7 +74,7 @@ import PlatformCard from '../components/download/PlatformCard.astro';
       docHref="/docs/start/install-windows/"
     >
       <Fragment slot="steps">
-        <li><div><strong>Extract it</strong><p>In File Explorer, right-click the zip, choose <strong>Extract All...</strong>, then <strong>Extract</strong>.</p></div></li>
+        <li><div><strong>Extract it</strong><p>In File Explorer, right-click the zip, choose <strong>Extract All…</strong>, then <strong>Extract</strong>.</p></div></li>
         <li><div>
           <strong>Run the installer</strong>
           <p>In the extracted folder, double-click <strong>Install Seggo.cmd</strong>. A window shows what it did. Press a key to close it.</p>
@@ -138,6 +137,7 @@ import PlatformCard from '../components/download/PlatformCard.astro';
   .access p { margin: 0; }
   .access-title { font-weight: 700; font-size: 1.05rem; }
   .access-note { margin-top: 0.3rem !important; color: var(--seggo-muted); font-size: 0.95rem; }
+  .access-note a { color: var(--seggo-accent); font-weight: 600; }
   .os-jump { margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .os-jump a {
     padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--seggo-line-strong);

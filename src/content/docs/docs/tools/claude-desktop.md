@@ -43,5 +43,5 @@ was. Restart Claude Desktop afterwards so it picks up the change.
   Ask for a handoff when you want one.
 - Seggo stays on your computer, but Claude Desktop still sends what Seggo
   returns to its model, as with any tool.
-- Seggo's docs note that its Claude Desktop setup hasn't yet been confirmed
-  against Claude's current documentation.
+- Seggo's Claude Desktop setup follows the settings file above.
+  We haven't confirmed this yet. If it doesn't work, tell us at [contact@bozomalabs.com](mailto:contact@bozomalabs.com).

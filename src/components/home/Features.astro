@@ -3,8 +3,6 @@
 // so task 2 never needs to edit src/pages/index.astro. See PLAN.md.
 // Feature names match the app (PLAN.md feature table). Facts come from the
 // Seggo repo's README, INSTALL.md, UI.md and MCP.md.
-// TODO(obed): task folders, Ready to merge and Take over are described only
-// at the level of PLAN.md. The Seggo repo docs don't cover them yet.
 import FeatureGroup from '../features/FeatureGroup.astro';
 import ContextMock from '../features/ContextMock.astro';
 import BoardMock from '../features/BoardMock.astro';
@@ -18,9 +16,9 @@ const pickUp = [
 ];
 const sideBySide = [
   { name: 'Working now', body: 'See which tool is working on what, with a warning when two touch the same files.' },
-  { name: 'Task board', body: 'One list of tasks per project, shared by you and your tools. Tools can take the next task themselves, and finished work waits for your review.' },
-  { name: 'Task folders', body: 'Each task can get its own folder and branch, so tools don’t step on each other. Ready to merge brings the work back.' },
-  { name: 'Checkpoints', body: 'Progress is saved as a tool works, so nothing is lost if it stops: out of credits, a usage limit or a crash.' },
+  { name: 'Task board', body: 'One list of tasks per project, shared by you and your tools. Give each task to a tool, and finished work waits for your review. Letting a tool take the next task when it finishes is optional and off by default.' },
+  { name: 'Task folders', body: 'Each task can get its own folder and branch, so tools don’t step on each other. When a task is done, you merge it into main from Ready to merge.' },
+  { name: 'Checkpoints', body: 'Progress notes are saved as a tool works. If it stops (out of credits, a usage limit or a crash), you can pick up from the last checkpoint.' },
   { name: 'Take over', body: 'Hand a stuck or running task to another tool. It starts from the last checkpoint, not from scratch.' },
   { name: 'Start tools for me', body: 'Optional and off by default. Seggo can open a tool on a task for you, and shows the exact command first.' },
 ];
@@ -28,6 +26,7 @@ const control = [
   { name: 'Runs on your computer', body: 'No account. Your history and handoffs stay on your computer, and nothing is uploaded. The only internet request is an optional update check, off unless you turn it on.' },
   { name: 'Previewed changes', body: 'Before Seggo changes a tool’s settings or a project’s rules file, it shows the exact change. Nothing is written until you confirm.' },
   { name: 'What Seggo changed', body: 'Every change Seggo made to your setup, in one list, each with Undo.' },
+  { name: 'You merge, Seggo never pushes', body: 'Seggo never pushes your code. Merging a task’s work into main is always your click.' },
 ];
 ---
 <section id="features" class="section features" aria-labelledby="features-title">
