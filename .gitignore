@@ -8,3 +8,5 @@ dist/
 *.log
 # Seggo task folders (git worktrees) if created inside the repo
 .seggo-worktrees/
+.vercel
+.env*
