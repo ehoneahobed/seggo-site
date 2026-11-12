@@ -1,8 +1,33 @@
 ---
 // Task 8 owns this component: canonical URL, Open Graph and Twitter tags.
 // Base.astro already renders it inside <head>, so task 8 never edits Base.astro.
+// The site URL comes from `site` in astro.config.mjs (still a placeholder).
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+
+const site = Astro.site ?? new URL('https://seggo.example');
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = new URL('/og.png', site).href;
+const imageAlt = 'Seggo: keep your work moving between AI tools.';
+// The 404 page should never be indexed or claim a canonical address.
+const isNotFound = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
 ---
+{isNotFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Seggo" />
+<meta property="og:locale" content="en" />
+{!isNotFound && <meta property="og:url" content={canonical} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
