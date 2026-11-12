@@ -1,10 +1,158 @@
 ---
-// Task 4 owns this page. No public download links yet: the pilot is shared privately.
+// Task 4 owns this page. No public download links: the pilot is shared privately.
+// Files, steps and warnings follow docs/INSTALL.md in the Seggo repo. Version from its Cargo.toml.
 import Base from '../layouts/Base.astro';
+import PlatformCard from '../components/download/PlatformCard.astro';
 ---
-<Base title="Download the Seggo pilot · Seggo">
-  <section class="placeholder container">
-    <h1>Try the Seggo pilot</h1>
-    <p>Placeholder. Task 4 writes this page. See PLAN.md.</p>
+<Base
+  title="Download the Seggo pilot · Seggo"
+  description="Try the Seggo v0.1.0 pilot on macOS or Windows. No account and no administrator rights needed."
+>
+  <section class="dhero">
+    <div class="container">
+      <p class="eyebrow">v0.1.0 pilot</p>
+      <h1>Try the Seggo pilot</h1>
+      <p class="lede">
+        Seggo runs on macOS and Windows. It installs in a couple of minutes, and you don't need an
+        account or administrator rights.
+      </p>
+
+      <div class="access">
+        <div>
+          <p class="access-title">The pilot is shared privately. Ask Obed for access.</p>
+          <p class="access-note">You'll get the package for your computer from the person who invited you. There are no public download links yet.</p>
+        </div>
+        <!-- TODO(obed): replace href="#" with the real way to request access (for example a mailto: link). -->
+        <a class="button" href="#" data-todo="request-access">Ask for access</a>
+      </div>
+
+      <nav class="os-jump" aria-label="Choose your computer">
+        <a href="#macos">macOS</a>
+        <a href="#windows">Windows</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container platforms" id="platforms">
+    <PlatformCard
+      id="macos"
+      name="macOS"
+      file="seggo-<version>-macos-universal.tar.gz"
+      fileNote="Works on Apple Silicon and Intel Macs."
+      docHref="/docs/start/install-macos/"
+    >
+      <Fragment slot="steps">
+        <li><div><strong>Unpack it</strong><p>Double-click the <code>.tar.gz</code> in Finder. It unpacks into a folder named <code>seggo-&lt;version&gt;-macos-universal</code>.</p></div></li>
+        <li><div>
+          <strong>Run the installer</strong>
+          <p>Open Terminal, type <code>cd </code> (with a space), drag that folder onto the window, and press Return. Then run:</p>
+          <pre><code>sh install.sh</code></pre>
+          <p>It checks the files, copies <code>seggo</code> to <code>~/.local/bin</code>, and asks before adding it to your PATH.</p>
+        </div></li>
+        <li><div>
+          <strong>Open Seggo</strong>
+          <p>In a new Terminal window, run:</p>
+          <pre><code>seggo open</code></pre>
+          <p>Seggo opens in your browser at <code>http://127.0.0.1:7420/</code>.</p>
+        </div></li>
+      </Fragment>
+      <Fragment slot="blocked">
+        <p>If macOS says <code>seggo</code> "cannot be opened because the developer cannot be verified":</p>
+        <ol>
+          <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
+          <li>Scroll down to <strong>Security</strong> and click <strong>Open Anyway</strong> next to <code>"seggo" was blocked to protect your Mac</code>.</li>
+          <li>Confirm with your password or Touch ID, then run <code>seggo --version</code> again. Choose <strong>Open</strong> if asked once more.</li>
+        </ol>
+        <p>Only do this for a download you got from the person who shared it with you.</p>
+      </Fragment>
+    </PlatformCard>
+
+    <PlatformCard
+      id="windows"
+      name="Windows"
+      file="seggo-<version>-windows-x64.zip"
+      fileNote="For 64-bit Windows. Windows support is new and hasn't been tried on many PCs yet."
+      docHref="/docs/start/install-windows/"
+    >
+      <Fragment slot="steps">
+        <li><div><strong>Extract it</strong><p>In File Explorer, right-click the zip, choose <strong>Extract All...</strong>, then <strong>Extract</strong>.</p></div></li>
+        <li><div>
+          <strong>Run the installer</strong>
+          <p>In the extracted folder, double-click <strong>Install Seggo.cmd</strong>. A window shows what it did. Press a key to close it.</p>
+          <p>It checks the files, copies them to <code>%LOCALAPPDATA%\Programs\Seggo</code>, and adds that folder to your user PATH.</p>
+        </div></li>
+        <li><div>
+          <strong>Open Seggo</strong>
+          <p>Open a <strong>new</strong> PowerShell or Terminal window, then run:</p>
+          <pre><code>seggo open</code></pre>
+          <p>Seggo opens in your browser at <code>http://127.0.0.1:7420/</code>.</p>
+        </div></li>
+      </Fragment>
+      <Fragment slot="blocked">
+        <ul>
+          <li><strong>"Windows protected your PC"</strong> (blue SmartScreen window): click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+          <li><strong>Smart App Control</strong> (Windows 11) or your company's device policy may block unsigned programs with no way past. Ask whoever manages your PC, or wait for a signed build.</li>
+          <li>If an antivirus quarantines <code>seggo.exe</code>, tell the person who shared the build.</li>
+        </ul>
+        <p>Only do this for a download you got from the person who shared it with you.</p>
+      </Fragment>
+    </PlatformCard>
+  </div>
+
+  <section class="container after">
+    <h2>Next steps</h2>
+    <ul class="next">
+      <li><a href="/docs/start/install/">Full install guide</a><span>Every step, what the installer changes, and where Seggo keeps its data.</span></li>
+      <li><a href="/docs/start/first-run/">Your first run</a><span>Turn on your tools and make your first handoff.</span></li>
+      <li><a href="/privacy/">Privacy</a><span>What Seggo reads, what it writes, and what it never does.</span></li>
+    </ul>
   </section>
 </Base>
+
+<script is:inline>
+  // Show the visitor's computer first. Both sections stay on the page either way.
+  (function () {
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    var os = /win/i.test(p) ? 'windows' : /mac/i.test(p) ? 'macos' : null;
+    if (!os) return;
+    var list = document.getElementById('platforms');
+    var card = document.getElementById(os);
+    if (!list || !card) return;
+    list.setAttribute('data-first', os);
+    var badge = card.querySelector('.os-badge');
+    if (badge) badge.hidden = false;
+    var jump = document.querySelector('.os-jump a[href="#' + os + '"]');
+    if (jump && jump.parentNode) jump.parentNode.insertBefore(jump, jump.parentNode.firstChild);
+  })();
+</script>
+
+<style>
+  .dhero { padding: clamp(3rem, 7vw, 5rem) 0 2rem; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0 0 1rem; line-height: 1.1; }
+  .access {
+    margin-top: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+    background: var(--seggo-card); border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius-lg);
+    box-shadow: var(--seggo-shadow); padding: 1.25rem 1.5rem; max-width: 52rem;
+  }
+  .access > div { flex: 1 1 18rem; }
+  .access p { margin: 0; }
+  .access-title { font-weight: 700; font-size: 1.05rem; }
+  .access-note { margin-top: 0.3rem !important; color: var(--seggo-muted); font-size: 0.95rem; }
+  .os-jump { margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .os-jump a {
+    padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--seggo-line-strong);
+    color: var(--seggo-ink); text-decoration: none; font-weight: 600; font-size: 0.925rem; min-height: 36px;
+    display: inline-flex; align-items: center;
+  }
+  .os-jump a:hover { border-color: var(--seggo-accent); color: var(--seggo-accent); }
+  .platforms { display: grid; gap: 1.5rem; padding-bottom: 1rem; }
+  @media (min-width: 1000px) { .platforms { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .platforms[data-first="windows"] > #windows { order: -1; }
+  .after { padding-top: 3rem; padding-bottom: 4.5rem; }
+  .after h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+  .next { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .next { grid-template-columns: repeat(3, 1fr); } }
+  .next li { border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius); padding: 1rem 1.1rem; background: var(--seggo-card); }
+  .next a { font-weight: 700; color: var(--seggo-accent); }
+  .next span { display: block; margin-top: 0.3rem; color: var(--seggo-muted); font-size: 0.925rem; }
+</style>
