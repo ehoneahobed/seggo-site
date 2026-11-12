@@ -1,6 +1,115 @@
 ---
 // Task 1 owns this component. See PLAN.md.
+const tools = ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'Antigravity', 'Claude Desktop'];
 ---
-<section class="placeholder container" data-placeholder="Hero">
-  <p>Hero placeholder (task 1).</p>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="pilot-badge"><span class="dot" aria-hidden="true"></span>v0.1.0 pilot for macOS and Windows</p>
+      <h1>Keep your work moving between AI tools.</h1>
+      <p class="hero-lede">
+        When one tool stops, the next one picks up where it left off, not from scratch.
+        Seggo runs on your computer, and your history stays there.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/download/">Join the pilot</a>
+        <a class="button button-quiet" href="/docs/">Read the docs</a>
+      </div>
+      <p class="hero-tools">
+        Works with {tools.map((t, i) => (
+          <>{i > 0 && (i === tools.length - 1 ? ' and ' : ', ')}<strong>{t}</strong></>
+        ))}.
+      </p>
+    </div>
+
+    <figure class="hero-visual">
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <span></span><span></span><span></span>
+          <p>Handoff · example-app</p>
+        </div>
+        <div class="mock-body">
+          <div class="mock-route">
+            <span class="chip">Claude Code</span>
+            <svg width="28" height="12" viewBox="0 0 28 12" fill="none"><path d="M0 6h24m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chip chip-next">Codex</span>
+          </div>
+          <dl class="mock-list">
+            <div><dt>Done</dt><dd>Added the sign-up form and its tests.</dd></div>
+            <div><dt class="failed">Failed</dt><dd><code>npm test</code> broke on the email check. Fixed by trimming spaces.</dd></div>
+            <div><dt class="next">Next</dt><dd>Connect the form to <code>/api/signup</code>.</dd></div>
+          </dl>
+          <div class="mock-foot">
+            <span class="mock-button">Continue in…</span>
+            <span class="mock-meta">Saved on this computer</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustration with made-up example data.</figcaption>
+    </figure>
+  </div>
 </section>
+
+<style>
+  .hero {
+    padding: 3.5rem 0 4rem;
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, var(--seggo-accent-soft), transparent 70%),
+      radial-gradient(40rem 24rem at -10% 110%, var(--seggo-sand-soft), transparent 70%);
+  }
+  @media (min-width: 900px) { .hero { padding: 6rem 0 6.5rem; } }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
+
+  .pilot-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1.25rem;
+    padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--seggo-line-strong);
+    background: var(--seggo-card); font-size: 0.85rem; font-weight: 500; color: var(--seggo-muted);
+  }
+  .pilot-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--seggo-sand); }
+  h1 { font-size: clamp(2.35rem, 6.2vw, 3.9rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1.25rem; }
+  .hero-lede { font-size: clamp(1.075rem, 1.6vw, 1.25rem); color: var(--seggo-muted); max-width: 34rem; margin: 0 0 2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero-tools { margin: 2rem 0 0; font-size: 0.925rem; color: var(--seggo-muted); max-width: 32rem; }
+  .hero-tools strong { color: var(--seggo-ink); font-weight: 600; }
+  @media (max-width: 420px) { .hero-actions .button { flex: 1 1 100%; } }
+
+  .hero-visual { margin: 0; }
+  .mock {
+    border: 1px solid var(--seggo-line-strong); border-radius: var(--seggo-radius-lg);
+    background: var(--seggo-card); box-shadow: var(--seggo-shadow); overflow: hidden;
+    max-width: 30rem; margin: 0 auto;
+  }
+  .mock-bar {
+    display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--seggo-line); background: var(--seggo-accent-tint);
+  }
+  .mock-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--seggo-line-strong); }
+  .mock-bar p { margin: 0 0 0 0.6rem; font-size: 0.8rem; font-family: var(--seggo-mono); color: var(--seggo-muted); }
+  .mock-body { padding: 1.25rem; }
+  .mock-route { display: flex; align-items: center; gap: 0.6rem; color: var(--seggo-muted); margin-bottom: 1.1rem; }
+  .chip {
+    padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.825rem; font-weight: 600;
+    background: var(--seggo-paper); border: 1px solid var(--seggo-line-strong); color: var(--seggo-ink);
+  }
+  .chip-next { background: var(--seggo-accent-soft); border-color: transparent; color: var(--seggo-accent); }
+  .mock-list { margin: 0; display: grid; gap: 0.75rem; }
+  .mock-list div { display: grid; grid-template-columns: 4.25rem 1fr; gap: 0.75rem; align-items: baseline; }
+  .mock-list dt {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--seggo-accent);
+  }
+  .mock-list dt.failed { color: var(--seggo-sand); }
+  .mock-list dt.next { color: var(--seggo-ink); }
+  .mock-list dd { margin: 0; font-size: 0.925rem; line-height: 1.45; }
+  .mock-list code { padding: 0.05rem 0.3rem; border-radius: 4px; background: var(--seggo-paper); font-size: 0.85em; }
+  .mock-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--seggo-line);
+  }
+  .mock-button {
+    padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--seggo-accent); color: var(--seggo-on-accent);
+    font-size: 0.85rem; font-weight: 600;
+  }
+  .mock-meta { font-size: 0.8rem; color: var(--seggo-muted); }
+  figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.8rem; color: var(--seggo-muted); }
+</style>

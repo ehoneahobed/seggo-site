@@ -11,10 +11,14 @@
   --seggo-accent-hover: #143f3a;
   --seggo-accent-soft: #e7f2ef;
   --seggo-accent-tint: #f4faf8;
+  --seggo-on-accent: #ffffff;    /* text on an accent background */
   --seggo-sand: #b08a52;         /* warm accent from the logo */
+  --seggo-sand-soft: #f5eee3;
   --seggo-code-bg: #17191e;
   --seggo-code-ink: #f3efe8;
+  --seggo-shadow: 0 1px 2px rgb(28 31 36 / 0.04), 0 8px 24px rgb(28 31 36 / 0.06);
   --seggo-radius: 12px;
+  --seggo-radius-lg: 18px;
   --seggo-max: 1120px;
   --seggo-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --seggo-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -31,5 +35,9 @@
     --seggo-accent-hover: #9bcdc5;
     --seggo-accent-soft: #1d2f2c;
     --seggo-accent-tint: #17221f;
+    --seggo-on-accent: #0f1a18;
+    --seggo-sand: #c9a46c;
+    --seggo-sand-soft: #2a241b;
+    --seggo-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
   }
 }
