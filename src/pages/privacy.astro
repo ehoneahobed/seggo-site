@@ -1,10 +1,213 @@
 ---
-// Task 3 owns this page.
+// Task 3 owns this page. Every statement traces to the Seggo repo:
+// README.md, docs/INSTALL.md, docs/TESTERS.md, docs/MCP.md, docs/SOURCES.md,
+// docs/LIMITATIONS.md and docs/UI.md.
 import Base from '../layouts/Base.astro';
+import PrivacySection from '../components/privacy/PrivacySection.astro';
+import CheckList from '../components/privacy/CheckList.astro';
+
+const toc = [
+  ['where', 'Where your data lives'],
+  ['reads', 'What Seggo reads and writes'],
+  ['never', 'What Seggo never does'],
+  ['masking', 'Secret masking'],
+  ['internet', 'The one internet request'],
+  ['changes', 'What Seggo changed and Undo'],
+  ['feedback', 'Send feedback'],
+  ['your-tools', 'Your AI tools'],
+];
 ---
-<Base title="Privacy: your history stays on your computer · Seggo">
-  <section class="placeholder container">
-    <h1>Your history stays on your computer.</h1>
-    <p>Placeholder. Task 3 writes this page. See PLAN.md.</p>
+<Base
+  title="Privacy: your history stays on your computer · Seggo"
+  description="Where Seggo keeps your data, what it reads, what it never does, and the one optional internet request it can make."
+>
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">Privacy</p>
+      <h1>Your history stays on your computer.</h1>
+      <p class="lede">
+        Seggo runs only on your computer. There's no account, and it shows its pages in your browser
+        from <code>http://127.0.0.1</code>. Nothing is uploaded.
+      </p>
+      <ul class="facts">
+        <li><strong>No account</strong><span>Nothing to sign up for.</span></li>
+        <li><strong>No upload</strong><span>History and handoffs stay on your computer.</span></li>
+        <li><strong>Read-only</strong><span>Your tools' history is read, never changed.</span></li>
+        <li><strong>Off by default</strong><span>The only internet request is an update check you turn on.</span></li>
+      </ul>
+    </div>
   </section>
+
+  <div class="container playout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div class="pcontent">
+      <PrivacySection id="where" title="Where your data lives" intro="Seggo keeps everything in its own folders on your computer. You don't need administrator rights, and nothing is stored anywhere else.">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Data (history index, handoffs, project context)</th><td><code>~/.local/share/seggo/</code></td><td><code>%LOCALAPPDATA%\Seggo\</code></td></tr>
+              <tr><th scope="row">Settings (optional)</th><td><code>~/.config/seggo/config.toml</code></td><td><code>%APPDATA%\Seggo\config.toml</code></td></tr>
+              <tr><th scope="row">Program</th><td><code>~/.local/bin/seggo</code></td><td><code>%LOCALAPPDATA%\Programs\Seggo\seggo.exe</code></td></tr>
+              <tr><th scope="row">Start at login (only if you turn it on)</th><td><code>~/Library/LaunchAgents/com.seggo.watch.plist</code></td><td>A <code>Seggo</code> value under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><code>seggo doctor</code> prints these paths for your computer. When you uninstall, Seggo shows where its data folder is and asks before deleting it.</p>
+      </PrivacySection>
+
+      <PrivacySection id="reads" title="What Seggo reads and writes">
+        <CheckList
+          yesTitle="Reads, never changes"
+          yes={[
+            "Each tool's own history on your computer, for example ~/.claude/projects, ~/.codex/sessions and Cursor's chat database.",
+            'Files are opened read-only. Cursor\'s database is read in place and never copied.',
+            'Your original transcripts stay where they are. Seggo keeps a masked copy of their text in its own index.',
+          ]}
+          noTitle="Writes"
+          neutral
+          no={[
+            'Always: only its own data folder.',
+            "Only when you turn a tool on and confirm the preview: a seggo entry in that tool's settings, a marked Seggo section in a project's rules file (such as CLAUDE.md or AGENTS.md), and for Claude Code a session-end hook.",
+            'Nothing else. Every change is shown first, recorded, and undone by switching the tool off.',
+          ]}
+        />
+        <p>More detail for each tool is in <a href="/docs/tools/overview/">Connect your tools</a>.</p>
+      </PrivacySection>
+
+      <PrivacySection id="never" title="What Seggo never does">
+        <ul class="never">
+          <li><strong>Upload anything.</strong> There's no account and no server of ours. Your history and handoffs are never sent anywhere.</li>
+          <li><strong>Listen beyond your computer.</strong> Seggo's pages are served only on <code>127.0.0.1</code>. It refuses any other address, and its pages load nothing from the internet.</li>
+          <li><strong>Change a tool's files without a preview.</strong> Every change to a tool's settings or a project's rules file is shown first and written only after you confirm.</li>
+          <li><strong>Start tools on its own.</strong> Seggo opens a tool only when you click Open, after you've allowed it once, and shows exactly what will run first. That setting is off by default.</li>
+          <li><strong>Download or install updates itself.</strong> Even with the update check on, you download and install new versions yourself.</li>
+        </ul>
+      </PrivacySection>
+
+      <PrivacySection id="masking" title="Secret masking" intro="Seggo masks secrets, such as API keys and tokens, before anything is saved to its index or exported. It's on by default.">
+        <div class="callout">
+          <strong>Masking is best-effort, not perfect.</strong>
+          <p>Seggo's tests prove that the secret patterns it knows about are caught. They can't prove that every secret a person might paste is caught. A secret in an unusual format may slip through.</p>
+        </div>
+        <ul>
+          <li>File paths, commands and problem descriptions are kept, because they're what makes a handoff useful.</li>
+          <li>Git commit IDs and ordinary text aren't treated as secrets.</li>
+          <li>So treat Seggo's data folder as sensitive, the same way you'd treat your tools' own history.</li>
+        </ul>
+      </PrivacySection>
+
+      <PrivacySection id="internet" title="The one internet request" intro="Seggo can tell you when a newer version is out. This is the only request it ever makes to another computer, and it makes none unless you turn it on.">
+        <ul>
+          <li>It's <strong>off</strong> until you switch on <strong>Check for new versions</strong> in <strong>Workspace settings &gt; Updates</strong>.</li>
+          <li>When on, while Seggo is open it asks GitHub at most once a day which version is newest, and also when you press <strong>Check now</strong>.</li>
+          <li>It's a plain web request with a short timeout. It sends no cookies, no account, and nothing about you or your work.</li>
+          <li>If there's a newer version, Seggo shows a banner. It never downloads or installs anything itself.</li>
+        </ul>
+        <p>Details are in <a href="/docs/start/update/">Update Seggo</a>.</p>
+      </PrivacySection>
+
+      <PrivacySection id="changes" title="What Seggo changed and Undo" intro="Every change Seggo makes to your setup is listed in one place, each with Undo.">
+        <ul>
+          <li>Turning a tool on, and letting Seggo open tools for you, are both recorded under <strong>What Seggo changed</strong>.</li>
+          <li>Seggo's additions sit inside a marked Seggo section, so they're easy to spot and remove.</li>
+          <li>Turning a tool off puts back any file you haven't touched since, exactly as it was. If you've changed a file since, your newer work stays and only Seggo's part is removed.</li>
+          <li>If any file can't be written, every file already changed is put back.</li>
+        </ul>
+      </PrivacySection>
+
+      <PrivacySection id="feedback" title="Send feedback" intro="Send feedback builds a short report for bug reports. You read it before copying, and Seggo sends nothing itself: you choose where to paste it.">
+        <CheckList
+          yesTitle="Included"
+          yes={[
+            'Your Seggo version.',
+            'Your operating system.',
+            'The same status check and paths as seggo doctor.',
+            'Anything you type in the box, if you choose to.',
+          ]}
+          noTitle="Left out"
+          no={[
+            'Your threads, handoffs and project context.',
+            'Your prompts, files and project names.',
+            'Your home folder (shown as ~, or %USERPROFILE% on Windows) and your user name.',
+          ]}
+        />
+        <p>From a terminal, <code>seggo feedback</code> prints the same report. See <a href="/docs/start/troubleshooting/">Troubleshooting and feedback</a>.</p>
+      </PrivacySection>
+
+      <PrivacySection id="your-tools" title="Your AI tools have their own privacy">
+        <p>
+          Seggo stays on your computer, but the AI tools you connect it to are separate products. When a
+          tool reads a handoff or project context through Seggo, that tool sends it to its own model, as it
+          does with anything else in your session. Check each tool's own privacy terms for what happens there.
+        </p>
+      </PrivacySection>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .phero {
+    padding: 4rem 0 3rem;
+    background: radial-gradient(50rem 24rem at 90% -20%, var(--seggo-accent-soft), transparent 70%);
+  }
+  @media (min-width: 900px) { .phero { padding: 5.5rem 0 4rem; } }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 1rem; max-width: 40rem; }
+  .phero code { font-size: 0.92em; }
+  .facts {
+    list-style: none; margin: 2.5rem 0 0; padding: 0;
+    display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .facts li {
+    display: grid; gap: 0.2rem; padding: 1rem 1.1rem; border-radius: var(--seggo-radius);
+    background: var(--seggo-card); border: 1px solid var(--seggo-line);
+  }
+  .facts strong { font-size: 1rem; }
+  .facts span { color: var(--seggo-muted); font-size: 0.9rem; line-height: 1.45; }
+
+  .playout { display: grid; gap: 1rem; padding-bottom: 2rem; }
+  @media (min-width: 1024px) { .playout { grid-template-columns: 14rem 1fr; gap: 3.5rem; } }
+  .toc { padding-top: 3rem; }
+  .toc p { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--seggo-muted); }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .toc a { display: block; padding: 0.3rem 0; color: var(--seggo-muted); text-decoration: none; font-size: 0.95rem; }
+  .toc a:hover { color: var(--seggo-accent); }
+  @media (min-width: 1024px) { .toc ul { position: sticky; top: 6rem; } .toc { align-self: start; position: sticky; top: 5rem; } }
+  @media (max-width: 1023px) {
+    .toc { padding: 1.5rem 0 0; }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .toc a { padding: 0.35rem 0.75rem; border: 1px solid var(--seggo-line-strong); border-radius: 999px; font-size: 0.875rem; }
+  }
+  .pcontent { min-width: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius); background: var(--seggo-card); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--seggo-line); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  thead th { font-size: 0.8rem; color: var(--seggo-muted); font-weight: 600; }
+  tbody th { font-weight: 600; width: 30%; }
+  td code { border: 0 !important; background: transparent !important; padding: 0 !important; }
+  @media (max-width: 640px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tbody tr { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--seggo-line); }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody th, tbody td { padding: 0; border: 0; width: auto; }
+    tbody th { margin-bottom: 0.4rem; }
+    tbody td { font-size: 0.85rem; margin-top: 0.25rem; }
+    tbody td:nth-of-type(1)::before { content: 'macOS: '; color: var(--seggo-muted); }
+    tbody td:nth-of-type(2)::before { content: 'Windows: '; color: var(--seggo-muted); }
+  }
+
+  .never { list-style: none; padding: 0 !important; display: grid; gap: 0.75rem; }
+  .never li { padding: 1rem 1.1rem; border-left: 3px solid var(--seggo-accent); background: var(--seggo-card); border-radius: 0 var(--seggo-radius) var(--seggo-radius) 0; margin: 0 !important; }
+  .never strong { display: block; margin-bottom: 0.15rem; }
+
+  .callout { padding: 1rem 1.15rem; margin: 0 0 1.25rem; border-radius: var(--seggo-radius); background: var(--seggo-sand-soft); border: 1px solid color-mix(in srgb, var(--seggo-sand) 35%, transparent); }
+  .callout strong { display: block; margin-bottom: 0.25rem; }
+  .callout p { margin: 0 !important; color: var(--seggo-ink); }
+</style>
