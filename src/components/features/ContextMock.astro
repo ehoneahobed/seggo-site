@@ -1,0 +1,44 @@
+---
+// Illustration: Search and Project context, with made-up data. Task 2 owns this file.
+import './mock.css';
+const entries = [
+  { kind: 'Goal', tag: 'accent', text: 'Ship sign-up with email check.', who: 'Claude Code' },
+  { kind: 'Decision', tag: '', text: 'Store sessions in a cookie, not local storage.', who: 'Codex' },
+  { kind: 'Open task', tag: 'sand', text: 'Add a rate limit to /api/signup.', who: 'Cursor' },
+];
+---
+<div class="fmock" aria-hidden="true">
+  <div class="fmock-bar"><p>Project context · example-app</p></div>
+  <div class="fmock-body">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <span>signup</span>
+      <span class="fmock-tag">Tool: any</span>
+      <span class="fmock-tag">example-app</span>
+    </div>
+    <ul class="entries">
+      {entries.map((e) => (
+        <li>
+          <span class:list={['fmock-tag', e.tag]}>{e.kind}</span>
+          <p>{e.text}</p>
+          <span class="who">{e.who}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .search {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.55rem 0.75rem;
+    border: 1px solid var(--seggo-line-strong); border-radius: 10px; color: var(--seggo-muted); margin-bottom: 1rem;
+  }
+  .search > span:first-of-type { color: var(--seggo-ink); flex: 1; min-width: 4rem; }
+  .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .entries li {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; align-items: baseline;
+    padding: 0.7rem 0.8rem; border: 1px solid var(--seggo-line); border-radius: 10px;
+  }
+  .entries p { margin: 0; line-height: 1.4; }
+  .who { grid-column: 2; font-size: 0.75rem; color: var(--seggo-muted); }
+</style>

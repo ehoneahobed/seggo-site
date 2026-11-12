@@ -1,7 +1,60 @@
 ---
 // Task 2 owns this component. It is already placed on the landing page,
 // so task 2 never needs to edit src/pages/index.astro. See PLAN.md.
+// Feature names match the app (PLAN.md feature table). Facts come from the
+// Seggo repo's README, INSTALL.md, UI.md and MCP.md.
+// TODO(obed): task folders, Ready to merge and Take over are described only
+// at the level of PLAN.md. The Seggo repo docs don't cover them yet.
+import FeatureGroup from '../features/FeatureGroup.astro';
+import ContextMock from '../features/ContextMock.astro';
+import BoardMock from '../features/BoardMock.astro';
+import ChangeMock from '../features/ChangeMock.astro';
+
+const pickUp = [
+  { name: 'Continue', body: 'Pick up any thread in another tool. Continue in lets you choose which one, and gives you a prompt to start it with.' },
+  { name: 'Handoffs', body: 'A short note a tool saves: what was done, what failed and what’s next.' },
+  { name: 'Project context', body: 'Goals, decisions and open tasks that every tool on a project can read and add to.' },
+  { name: 'Search', body: 'Find old threads and handoffs, filtered by tool and project.' },
+];
+const sideBySide = [
+  { name: 'Working now', body: 'See which tool is working on what, with a warning when two touch the same files.' },
+  { name: 'Task board', body: 'One list of tasks per project, shared by you and your tools. Tools can take the next task themselves, and finished work waits for your review.' },
+  { name: 'Task folders', body: 'Each task can get its own folder and branch, so tools don’t step on each other. Ready to merge brings the work back.' },
+  { name: 'Checkpoints', body: 'Progress is saved as a tool works, so nothing is lost if it stops: out of credits, a usage limit or a crash.' },
+  { name: 'Take over', body: 'Hand a stuck or running task to another tool. It starts from the last checkpoint, not from scratch.' },
+  { name: 'Start tools for me', body: 'Optional and off by default. Seggo can open a tool on a task for you, and shows the exact command first.' },
+];
+const control = [
+  { name: 'Runs on your computer', body: 'No account. Your history and handoffs stay on your computer, and nothing is uploaded. The only internet request is an optional update check, off unless you turn it on.' },
+  { name: 'Previewed changes', body: 'Before Seggo changes a tool’s settings or a project’s rules file, it shows the exact change. Nothing is written until you confirm.' },
+  { name: 'What Seggo changed', body: 'Every change Seggo made to your setup, in one list, each with Undo.' },
+];
 ---
-<section id="features" class="placeholder container" data-placeholder="Features">
-  <p>Features placeholder (task 2).</p>
+<section id="features" class="section features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="features-head">
+      <p class="eyebrow">Features</p>
+      <h2 id="features-title" class="section-title">Everything your tools need to share the work.</h2>
+      <p class="lede">Seggo works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity and Claude Desktop. It can also import chats exported from ChatGPT and Claude.ai.</p>
+    </div>
+
+    <div class="groups">
+      <FeatureGroup id="f-pick-up" title="Pick up where you left off" intro="When a tool stops, the next one starts from what was done, not from a blank chat." features={pickUp}>
+        <ContextMock />
+      </FeatureGroup>
+      <FeatureGroup id="f-side-by-side" title="Run tools side by side" intro="Put several tools on one project, like a small team, without them getting in each other’s way." features={sideBySide} flip>
+        <BoardMock />
+      </FeatureGroup>
+      <FeatureGroup id="f-control" title="You stay in control" intro="Seggo reads your tools’ history without changing it, and every change to your setup can be undone." features={control}>
+        <ChangeMock />
+      </FeatureGroup>
+    </div>
+  </div>
 </section>
+
+<style>
+  .features { border-top: 1px solid var(--seggo-line); }
+  .features-head { max-width: 44rem; }
+  .groups { display: grid; gap: 5rem; margin-top: 3.5rem; }
+  @media (min-width: 960px) { .groups { gap: 7rem; margin-top: 5rem; } }
+</style>
