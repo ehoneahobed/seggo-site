@@ -1,0 +1,24 @@
+---
+// A titled block on the privacy page. Task 3 owns this file.
+interface Props { id: string; title: string; intro?: string }
+const { id, title, intro } = Astro.props;
+---
+<section class="psec" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  {intro && <p class="psec-intro">{intro}</p>}
+  <div class="psec-body"><slot /></div>
+</section>
+
+<style>
+  .psec { padding: 3rem 0; border-top: 1px solid var(--seggo-line); scroll-margin-top: 5rem; }
+  h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 0.75rem; }
+  .psec-intro { margin: 0 0 1.5rem; color: var(--seggo-muted); font-size: 1.05rem; max-width: 40rem; }
+  .psec-body { max-width: 46rem; }
+  .psec-body :global(p) { margin: 0 0 1rem; }
+  .psec-body :global(ul) { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .psec-body :global(li) { margin: 0.35rem 0; }
+  .psec-body :global(code) {
+    padding: 0.1rem 0.35rem; border-radius: 5px; background: var(--seggo-card);
+    border: 1px solid var(--seggo-line); font-size: 0.86em; overflow-wrap: anywhere;
+  }
+</style>
