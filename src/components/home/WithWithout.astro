@@ -1,0 +1,125 @@
+---
+// "Without Seggo / With Seggo": paired rows on the landing page (task 54).
+// Every claim matches the Seggo docs: take over from the last checkpoint,
+// Working now, peer review between tools, the "Is it moving?" status on
+// tasks, and the "What works with each tool" grid on the Tools page.
+const rows = [
+  {
+    without: 'Claude Code hits its limit mid-task, and you explain it all again to Codex.',
+    with: 'The next tool picks up the task with what was done, what failed and what’s next.',
+  },
+  {
+    without: 'Two tools edit the same file without knowing.',
+    with: 'Each tool sees what the other is working on before it starts.',
+  },
+  {
+    without: 'Nobody checks the work.',
+    with: 'A different tool reviews it and sends notes back to the tool that wrote it.',
+  },
+  {
+    without: 'You can’t tell if a task is stuck.',
+    with: 'Every task shows whether it’s moving, and if not, why.',
+  },
+  {
+    without: 'Setup is guesswork.',
+    with: 'One screen shows what works with each tool, and how to fix the rest.',
+  },
+];
+---
+<section id="with-seggo" class="section compare" aria-labelledby="compare-title">
+  <div class="container">
+    <p class="eyebrow">Why Seggo</p>
+    <h2 id="compare-title" class="section-title">Without Seggo, you start over. With it, you carry on.</h2>
+    <p class="lede">The same day of work with two AI tools, side by side.</p>
+
+    <div class="compare-table">
+      <div class="compare-head" aria-hidden="true">
+        <span class="compare-label is-without">Without Seggo</span>
+        <span class="compare-label is-with">With Seggo</span>
+      </div>
+      <ul class="compare-rows">
+        {rows.map((r) => (
+          <li class="compare-row">
+            <div class="compare-cell is-without">
+              <span class="compare-tag">Without Seggo</span>
+              <span class="compare-mark" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+              </span>
+              <p>{r.without}</p>
+            </div>
+            <div class="compare-cell is-with">
+              <span class="compare-tag">With Seggo</span>
+              <span class="compare-mark" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <p>{r.with}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="compare-cta">
+      <a class="button" href="/download/">Join the pilot</a>
+      <p>Or <a href="/docs/start/two-tool-handoff/">try a two-tool handoff in 10 minutes</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare { border-top: 1px solid var(--seggo-line); }
+  .compare-table { margin-top: 3rem; }
+  .compare-head { display: none; }
+  .compare-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .compare-row {
+    display: grid; grid-template-columns: 1fr;
+    border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius); overflow: hidden;
+    background: var(--seggo-card);
+  }
+  .compare-cell {
+    display: grid; grid-template-columns: 1.5rem 1fr; column-gap: 0.75rem; align-items: start;
+    padding: 1.1rem 1.25rem;
+  }
+  .compare-cell p { margin: 0; grid-column: 2; }
+  .compare-cell.is-without p { color: var(--seggo-muted); }
+  .compare-cell.is-with { background: var(--seggo-accent-tint); border-top: 1px solid var(--seggo-line); }
+  .compare-cell.is-with p { color: var(--seggo-ink); font-weight: 500; }
+  .compare-tag {
+    grid-column: 1 / -1; margin-bottom: 0.35rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .is-without .compare-tag { color: var(--seggo-muted); }
+  .is-with .compare-tag { color: var(--seggo-accent); }
+  .compare-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.5rem; height: 1.5rem; margin-top: 0.05rem; border-radius: 50%;
+  }
+  .is-without .compare-mark { background: var(--seggo-sand-soft); color: var(--seggo-sand); }
+  .is-with .compare-mark { background: var(--seggo-accent-soft); color: var(--seggo-accent); }
+
+  @media (min-width: 768px) {
+    .compare-head {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      margin-bottom: 0.75rem;
+    }
+    .compare-label {
+      padding: 0 1.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .compare-label.is-without { color: var(--seggo-muted); }
+    .compare-label.is-with { color: var(--seggo-accent); }
+    .compare-rows { gap: 0.75rem; }
+    .compare-row { grid-template-columns: 1fr 1fr; }
+    .compare-cell { padding: 1.25rem 1.5rem; }
+    .compare-cell.is-with { border-top: 0; border-left: 1px solid var(--seggo-line); }
+    /* The column headings say it once; the per-row tags stay for screen readers. */
+    .compare-tag {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+  }
+
+  .compare-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 2.5rem;
+  }
+  .compare-cta p { margin: 0; color: var(--seggo-muted); }
+</style>

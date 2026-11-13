@@ -1,13 +1,15 @@
 ---
 // Landing page. Each section is its own component so tasks don't collide:
-// Hero and HowItWorks belong to task 1, Features to task 2.
+// Hero and HowItWorks belong to task 1, Features to task 2, WithWithout to task 54.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
+import WithWithout from '../components/home/WithWithout.astro';
 import Features from '../components/home/Features.astro';
 ---
 <Base>
   <Hero />
   <HowItWorks />
+  <WithWithout />
   <Features />
 </Base>

@@ -92,6 +92,9 @@ Every change is listed under **What Seggo changed**, and switching the tool
 Now start the *other* tool in the same project and ask "What was done here
 last?" It should pick up from the handoff.
 
+For the full version with the task board, try [a two-tool handoff in 10
+minutes](/docs/start/two-tool-handoff/).
+
 ## Start at login (optional)
 
 In **Settings**, **Start at login** (Windows: **Start when you sign in**)

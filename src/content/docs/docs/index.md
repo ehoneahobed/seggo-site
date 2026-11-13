@@ -25,7 +25,9 @@ what to click.
    or [Windows](/docs/start/install-windows/).
 2. [Open it for the first time](/docs/start/first-run/): the Mac app (or
    `seggo open`), the guided tour, and turning on your first tool.
-3. Later: [update](/docs/start/update/), [uninstall](/docs/start/uninstall/),
+3. [Try a two-tool handoff in 10 minutes](/docs/start/two-tool-handoff/):
+   start a task in Claude Code, stop it partway, and watch Codex carry on.
+4. Later: [update](/docs/start/update/), [uninstall](/docs/start/uninstall/),
    or [fix a problem and send feedback](/docs/start/troubleshooting/).
 
 ## Then
