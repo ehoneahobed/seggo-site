@@ -121,8 +121,6 @@ const toc = [
         </ul>
       </PrivacySection>
 
-      {/* TODO(obed): an "Email feedback" option isn't in the Seggo repo docs yet (docs/TESTERS.md lists
-          Copy report and Save report only). Add it here once it ships and is documented. */}
       <PrivacySection id="feedback" title="Send feedback" intro="Send feedback builds a short report for bug reports. You read it first, then choose what to do with it. Nothing is uploaded or sent automatically.">
         <CheckList
           yesTitle="Included"
@@ -130,7 +128,7 @@ const toc = [
             'Your Seggo version.',
             'Your operating system.',
             'The same status check and paths as seggo doctor.',
-            'Anything you type in the box, if you choose to.',
+            'An optional quick tag and anything you type in the box, if you choose to.',
           ]}
           noTitle="Left out"
           no={[
@@ -142,6 +140,7 @@ const toc = [
         <ul>
           <li><strong>Copy report</strong> copies it, so you can paste it into an email or message you write yourself.</li>
           <li><strong>Save report…</strong> saves it as a text file you can attach. In the Mac app it goes to your Downloads folder.</li>
+          <li><strong>Email feedback</strong> opens a draft to <code>contact@bozomalabs.com</code> in your own email app with the report prefilled, so you only send it if you choose to.</li>
         </ul>
         <p>From a terminal, <code>seggo feedback</code> prints the same report. See <a href="/docs/start/troubleshooting/">Troubleshooting and feedback</a>.</p>
       </PrivacySection>
