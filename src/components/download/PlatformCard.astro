@@ -1,8 +1,15 @@
 ---
 // One platform's install steps on the Download page. Task 4 owns this file.
 // Steps follow docs/INSTALL.md in the Seggo repo.
-interface Props { id: string; name: string; file: string; fileNote: string; docHref: string }
-const { id, name, file, fileNote, docHref } = Astro.props;
+interface Props {
+  id: string; name: string; file: string; fileNote: string; docHref: string;
+  // Show the SHA256SUMS line. The Mac app's disk image has no installer to use it.
+  sums?: boolean;
+  // Optional short label above the file, such as "Recommended".
+  fileLabel?: string;
+}
+const { id, name, file, fileNote, docHref, sums = true, fileLabel = 'What you get' } = Astro.props;
+const hasAlt = Astro.slots.has('alt');
 ---
 <section class="platform" id={id} data-os={id} aria-labelledby={`${id}-title`}>
   <header class="platform-head">
@@ -11,9 +18,9 @@ const { id, name, file, fileNote, docHref } = Astro.props;
   </header>
 
   <div class="file">
-    <p class="file-label">What you get</p>
+    <p class="file-label">{fileLabel}</p>
     <p><code>{file}</code></p>
-    <p class="file-note">{fileNote} Download <code>SHA256SUMS</code> too if it's there. The installer uses it to check the files.</p>
+    <p class="file-note">{fileNote}{sums && <> Download <code>SHA256SUMS</code> too if it's there. The installer uses it to check the files.</>}</p>
   </div>
 
   <ol class="steps">
@@ -24,6 +31,8 @@ const { id, name, file, fileNote, docHref } = Astro.props;
     <p class="blocked-title"><span aria-hidden="true">!</span> These builds aren't signed yet</p>
     <slot name="blocked" />
   </div>
+
+  {hasAlt && <div class="alt"><slot name="alt" /></div>}
 
   <p class="full-guide"><a href={docHref}>Full {name} install guide</a></p>
 </section>
@@ -73,6 +82,15 @@ const { id, name, file, fileNote, docHref } = Astro.props;
   .blocked :global(p), .blocked :global(li) { font-size: 0.95rem; }
   .blocked :global(p) { margin: 0.4rem 0 0; }
   .blocked :global(ol), .blocked :global(ul) { margin: 0.4rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.35rem; }
+  .alt { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--seggo-line); }
+  .alt :global(h3) { margin: 0 0 0.35rem; font-size: 1.1rem; }
+  .alt :global(p) { margin: 0.4rem 0 0; color: var(--seggo-muted); font-size: 0.95rem; }
+  .alt :global(ol) { margin: 0.6rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; color: var(--seggo-muted); font-size: 0.95rem; }
+  .alt :global(pre) {
+    margin: 0.5rem 0 0; padding: 0.75rem 1rem; border-radius: 10px; overflow-x: auto;
+    background: var(--seggo-code-bg); color: var(--seggo-code-ink); font-family: var(--seggo-mono); font-size: 0.9rem;
+  }
+  .alt :global(code) { overflow-wrap: anywhere; }
   .full-guide { margin: 1.25rem 0 0; font-weight: 600; }
   .full-guide a { color: var(--seggo-accent); }
 </style>

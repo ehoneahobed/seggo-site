@@ -1,0 +1,67 @@
+---
+// Illustration: Your AI team with roles, usage states, a peer review and the bell, with made-up data.
+// Task 2 owns this file. States and labels follow docs/UI.md and docs/LIMITATIONS.md in the Seggo repo.
+import './mock.css';
+const team = [
+  { tool: 'Claude Code', role: 'Builder', doing: 'Working on Sign-up form', state: 'Busy', tone: '' },
+  { tool: 'Codex', role: 'Reviewer', doing: 'Ready for work', state: 'Ready', tone: 'accent' },
+  { tool: 'Gemini CLI', role: 'Research', doing: 'Waiting for its reset', state: 'Out until 19:00', tone: 'sand' },
+];
+---
+<div class="fmock" aria-hidden="true">
+  <div class="fmock-bar">
+    <p>Your AI team · example-app</p>
+    <span class="bell">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+      <span class="count">1</span>
+    </span>
+  </div>
+  <div class="fmock-body">
+    <ul class="team">
+      {team.map((m) => (
+        <li>
+          <div>
+            <p class="name">{m.tool} <span class="role">{m.role}</span></p>
+            <p class="doing">{m.doing}</p>
+          </div>
+          <span class:list={['fmock-tag', m.tone]}>{m.state}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="review">
+      <p class="fmock-label">Needs you</p>
+      <div class="review-row">
+        <div>
+          <p class="title">Email check</p>
+          <p class="note">Peer approved by Codex. It needs your final OK.</p>
+        </div>
+        <span class="fmock-btn">Review</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bell { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--seggo-muted); }
+  .count {
+    min-width: 1.1rem; height: 1.1rem; padding: 0 0.3rem; border-radius: 999px; display: inline-grid; place-items: center;
+    background: var(--seggo-accent); color: var(--seggo-on-accent, #fff); font-size: 0.68rem; font-weight: 700;
+  }
+  .team { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .team li {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--seggo-paper);
+  }
+  .team p { margin: 0; }
+  .name { font-weight: 600; font-size: 0.85rem; }
+  .role { margin-left: 0.3rem; font-weight: 500; font-size: 0.72rem; color: var(--seggo-muted); }
+  .doing { font-size: 0.78rem; color: var(--seggo-muted); }
+  .review { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--seggo-line); }
+  .review-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem;
+    padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--seggo-accent-tint); border: 1px solid var(--seggo-accent-soft);
+  }
+  .review-row p { margin: 0; }
+  .title { font-weight: 600; font-size: 0.85rem; }
+  .note { font-size: 0.78rem; color: var(--seggo-muted); }
+</style>

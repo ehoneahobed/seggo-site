@@ -8,9 +8,10 @@ sidebar:
 You don't need administrator rights. The installer works with Windows
 PowerShell 5.1 or PowerShell 7.
 
-:::note
-Windows support is new and hasn't been tried on many PCs yet. If something
-goes wrong, please [send feedback](/docs/start/troubleshooting/).
+:::caution[Windows is experimental]
+Windows support hasn't been tested on a real PC yet, so a Mac is the
+smoothest path for the pilot. If you try it and something goes wrong, please
+[send feedback](/docs/start/troubleshooting/).
 :::
 
 ## 1. Download

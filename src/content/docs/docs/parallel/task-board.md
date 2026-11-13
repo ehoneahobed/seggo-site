@@ -40,4 +40,50 @@ Turn it off if you want tools to mark finished work as Done themselves. That onl
 
 The optional **When a tool finishes a task, let it take the next one** setting is off by default. When it's on, a tool that finishes and asks Seggo can take another task. It never wakes an idle tool. You can limit how many tasks it takes in a row and set overrides per tool.
 
+## Peer review between tools
+
+A different tool can review finished work before it's marked done, like a
+teammate reading a pull request.
+
+- **Your AI team**, above the board, shows each connected tool with its role,
+  what it's doing, and how much it shipped and reviewed today.
+- Give each tool a role in **Project settings > Team roles**, such as
+  "Builder" or "Reviewer". A role is only a label that helps Seggo suggest a
+  reviewer.
+- When a task reaches Needs review, its panel suggests a teammate to review
+  it, with the reason. It is never the tool that did the work. Choose **Ask
+  &lt;tool&gt; to review**, then **Open** or copy the prompt. Nothing opens
+  until you click.
+- The reviewer approves or requests changes. If it asks for changes, its
+  notes go back to the tool that wrote the work first, and the card shows
+  **Changes requested · Round 1**.
+- After a teammate approves, the card shows **Peer approved**, and Seggo
+  waits for your final OK by default. A reviewer can't merge or push.
+
+Under **Peer review** in Project settings, choose **Manual**, **Suggest a
+reviewer when done**, or **Reviews first when a tool asks for work**.
+
+## Tool usage and room left
+
+The **Tool usage** strip, on the Tasks tab and Continue, shows each connected
+tool as **Ready**, **Busy**, **Near limit**, **Out until** a reset time, or
+**Unknown**. It comes only from what each tool records on your computer.
+Seggo doesn't know your plan's limits and never sends usage anywhere.
+
+With **Prefer tools with room left** on (the default, in **Settings > Tool
+usage**), Seggo suggests handing work to a tool that isn't near its limit.
+**Hand to…** marks tools that are busy, near a limit or out.
+
+## Inbox and daily digest
+
+The **bell** in the top bar lists what needs you: work to review, work ready
+to merge, a tool that ran out of usage or handed off, and stuck work. Click a
+row to jump to the task.
+
+- Desktop notifications are off until you turn them on in **Settings >
+  Notifications**. You can choose which kinds alert you and set quiet hours.
+- The **Daily digest**, from the bell, sums up today: what's waiting for your
+  review, what finished, merged or was handed off, and which tools are near
+  their limit. **Copy as text** gives you a version to share.
+
 Next, learn how [task folders and the Ready to merge page](/docs/parallel/task-folders/) keep parallel changes separate.

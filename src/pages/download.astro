@@ -1,6 +1,7 @@
 ---
 // Task 4 owns this page. No public download links: the pilot is shared privately.
-// Files, steps and warnings follow docs/INSTALL.md in the Seggo repo. Version from its Cargo.toml.
+// Files, steps and warnings follow docs/INSTALL.md in the Seggo repo. The Mac app (.dmg) is the
+// recommended Mac path; the Terminal install is the secondary option inside the macOS card. Version from its Cargo.toml.
 import Base from '../layouts/Base.astro';
 import PlatformCard from '../components/download/PlatformCard.astro';
 ---
@@ -13,8 +14,8 @@ import PlatformCard from '../components/download/PlatformCard.astro';
       <p class="eyebrow">v0.1.0 pilot</p>
       <h1>Try the Seggo pilot</h1>
       <p class="lede">
-        Seggo runs on macOS and Windows. It installs in a couple of minutes, and you don't need an
-        account or administrator rights.
+        On a Mac, Seggo is an app you drag to Applications. Windows support is experimental. It
+        installs in a couple of minutes, and you don't need an account or administrator rights.
       </p>
 
       <div class="access">
@@ -36,33 +37,40 @@ import PlatformCard from '../components/download/PlatformCard.astro';
     <PlatformCard
       id="macos"
       name="macOS"
-      file="seggo-<version>-macos-universal.tar.gz"
-      fileNote="Works on Apple Silicon and Intel Macs."
+      file="Seggo-<version>-macos.dmg"
+      fileLabel="Recommended: the Mac app"
+      fileNote="Works on Apple Silicon and Intel Macs. No Terminal needed."
+      sums={false}
       docHref="/docs/start/install-macos/"
     >
       <Fragment slot="steps">
-        <li><div><strong>Unpack it</strong><p>Double-click the <code>.tar.gz</code> in Finder. It unpacks into a folder named <code>seggo-&lt;version&gt;-macos-universal</code>.</p></div></li>
-        <li><div>
-          <strong>Run the installer</strong>
-          <p>Open Terminal, type <code>cd </code> (with a space), drag that folder onto the window, and press Return. Then run:</p>
-          <pre><code>sh install.sh</code></pre>
-          <p>It checks the files, copies <code>seggo</code> to <code>~/.local/bin</code>, and asks before adding it to your PATH.</p>
-        </div></li>
+        <li><div><strong>Open the disk image</strong><p>Double-click the <code>.dmg</code>. A window opens with <strong>Seggo</strong> and an <strong>Applications</strong> folder.</p></div></li>
+        <li><div><strong>Drag Seggo to Applications</strong><p>Drag <strong>Seggo</strong> onto <strong>Applications</strong>, then eject the disk image from the Finder sidebar.</p></div></li>
         <li><div>
           <strong>Open Seggo</strong>
-          <p>In a new Terminal window, run:</p>
-          <pre><code>seggo open</code></pre>
-          <p>Seggo opens in your browser at <code>http://127.0.0.1:7420/</code>.</p>
+          <p>Double-click <strong>Seggo</strong> in your Applications folder. It opens in its own Mac window, with a Dock icon and an icon in the menu bar. No Terminal or browser tab needed.</p>
+          <p>The first time, the window starts on a short guided tour.</p>
         </div></li>
       </Fragment>
       <Fragment slot="blocked">
-        <p>If macOS says <code>seggo</code> "cannot be opened because the developer cannot be verified":</p>
+        <p>The first time, macOS says Seggo "cannot be opened" or "Apple could not verify" it. That's expected. Once only:</p>
         <ol>
-          <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>.</li>
-          <li>Scroll down to <strong>Security</strong> and click <strong>Open Anyway</strong> next to <code>"seggo" was blocked to protect your Mac</code>.</li>
-          <li>Confirm with your password or Touch ID, then run <code>seggo --version</code> again. Choose <strong>Open</strong> if asked once more.</li>
+          <li>Click <strong>Done</strong> (or <strong>OK</strong>). Don't move Seggo to the Bin.</li>
+          <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>.</li>
+          <li>Next to "Seggo was blocked to protect your Mac", click <strong>Open Anyway</strong> and confirm with your password or Touch ID.</li>
+          <li>Double-click <strong>Seggo</strong> again and choose <strong>Open</strong>.</li>
         </ol>
         <p>Only do this for a download you got from the person who shared it with you.</p>
+      </Fragment>
+      <Fragment slot="alt">
+        <h3>Or install with Terminal</h3>
+        <p>Prefer the <code>seggo</code> command? Download <code>seggo-&lt;version&gt;-macos-universal.tar.gz</code> (and <code>SHA256SUMS</code> if it's there) instead.</p>
+        <ol>
+          <li>Double-click the <code>.tar.gz</code> in Finder to unpack it.</li>
+          <li>Open Terminal, type <code>cd </code> (with a space), drag the unpacked folder onto the window, and press Return. Then run:<pre><code>sh install.sh</code></pre></li>
+          <li>In a new Terminal window, run:<pre><code>seggo open</code></pre>Seggo opens in your browser at <code>http://127.0.0.1:7420/</code>.</li>
+        </ol>
+        <p>The <a href="/docs/start/install-macos/#install-with-terminal">full macOS guide</a> covers what the installer changes and what to do if macOS blocks it.</p>
       </Fragment>
     </PlatformCard>
 
@@ -70,7 +78,7 @@ import PlatformCard from '../components/download/PlatformCard.astro';
       id="windows"
       name="Windows"
       file="seggo-<version>-windows-x64.zip"
-      fileNote="For 64-bit Windows. Windows support is new and hasn't been tried on many PCs yet."
+      fileNote="For 64-bit Windows. Windows support is experimental: it hasn't been tested on a real PC yet, so a Mac is the smoothest path for the pilot."
       docHref="/docs/start/install-windows/"
     >
       <Fragment slot="steps">
@@ -102,7 +110,7 @@ import PlatformCard from '../components/download/PlatformCard.astro';
     <h2>Next steps</h2>
     <ul class="next">
       <li><a href="/docs/start/install/">Full install guide</a><span>Every step, what the installer changes, and where Seggo keeps its data.</span></li>
-      <li><a href="/docs/start/first-run/">Your first run</a><span>Turn on your tools and make your first handoff.</span></li>
+      <li><a href="/docs/start/first-run/">Your first run</a><span>Take the guided tour, turn on your tools and make your first handoff.</span></li>
       <li><a href="/privacy/">Privacy</a><span>What Seggo reads, what it writes, and what it never does.</span></li>
     </ul>
   </section>

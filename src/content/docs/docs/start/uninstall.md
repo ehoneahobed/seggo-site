@@ -10,15 +10,26 @@ using its own previews. Then remove the program.
 
 ## 1. Turn Seggo off everywhere
 
-1. Run `seggo open` and go to **Tools**. Switch each tool **Off**. Each switch
+1. Open Seggo (the Mac app, or `seggo open`) and go to **Tools**. Switch each tool **Off**. Each switch
    shows exactly what it will remove before it does.
 2. In **Settings**, set **Start at login** (Windows: **Start when you sign
    in**) to **Off**. Or from a terminal, run `seggo autostart off`, then run
    the `--apply` command it prints.
 
-## 2. Run the uninstaller
+## 2. Remove the program
 
-From the folder you unpacked when you installed:
+### Mac app
+
+Quit Seggo (**Cmd+Q**, or **Quit Seggo** from its menu bar icon), then drag
+**Seggo** from Applications to the Bin.
+
+Its data stays in `~/Library/Application Support/Seggo/` (or
+`~/.local/share/seggo/` if you also use the `seggo` command) until you delete
+that folder. Its log is in `~/Library/Logs/Seggo/`.
+
+### Terminal install or Windows zip
+
+Run the uninstaller from the folder you unpacked when you installed:
 
 - macOS:
 

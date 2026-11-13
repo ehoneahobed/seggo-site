@@ -26,8 +26,8 @@ const toc = [
       <p class="eyebrow">Privacy</p>
       <h1>Your history stays on your computer.</h1>
       <p class="lede">
-        Seggo runs only on your computer. There's no account, and it shows its pages in your browser
-        from <code>http://127.0.0.1</code>. Nothing is uploaded.
+        Seggo runs only on your computer. There's no account, and it shows its pages from
+        <code>http://127.0.0.1</code>, in the Mac app's own window or your browser. Nothing is uploaded.
       </p>
       <ul class="facts">
         <li><strong>No account</strong><span>Nothing to sign up for.</span></li>
@@ -50,9 +50,10 @@ const toc = [
           <table>
             <thead><tr><th scope="col"></th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Data (history index, handoffs, project context)</th><td><code>~/.local/share/seggo/</code></td><td><code>%LOCALAPPDATA%\Seggo\</code></td></tr>
+              <tr><th scope="row">Data (history index, handoffs, project context)</th><td>Mac app: <code>~/Library/Application Support/Seggo/</code><br />Terminal install: <code>~/.local/share/seggo/</code> (the app uses this too if it already exists)</td><td><code>%LOCALAPPDATA%\Seggo\</code></td></tr>
               <tr><th scope="row">Settings (optional)</th><td><code>~/.config/seggo/config.toml</code></td><td><code>%APPDATA%\Seggo\config.toml</code></td></tr>
-              <tr><th scope="row">Program</th><td><code>~/.local/bin/seggo</code></td><td><code>%LOCALAPPDATA%\Programs\Seggo\seggo.exe</code></td></tr>
+              <tr><th scope="row">Program</th><td>Mac app: <code>/Applications/Seggo.app</code><br />Terminal install: <code>~/.local/bin/seggo</code></td><td><code>%LOCALAPPDATA%\Programs\Seggo\seggo.exe</code></td></tr>
+              <tr><th scope="row">Log</th><td>Mac app: <code>~/Library/Logs/Seggo/</code><br />Terminal install: in the data folder above</td><td>In the data folder above</td></tr>
               <tr><th scope="row">Start at login (only if you turn it on)</th><td><code>~/Library/LaunchAgents/com.seggo.watch.plist</code></td><td>A <code>Seggo</code> value under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td></tr>
             </tbody>
           </table>
@@ -120,7 +121,9 @@ const toc = [
         </ul>
       </PrivacySection>
 
-      <PrivacySection id="feedback" title="Send feedback" intro="Send feedback builds a short report for bug reports. You read it before copying, and Seggo sends nothing itself: you choose where to paste it.">
+      {/* TODO(obed): an "Email feedback" option isn't in the Seggo repo docs yet (docs/TESTERS.md lists
+          Copy report and Save report only). Add it here once it ships and is documented. */}
+      <PrivacySection id="feedback" title="Send feedback" intro="Send feedback builds a short report for bug reports. You read it first, then choose what to do with it. Nothing is uploaded or sent automatically.">
         <CheckList
           yesTitle="Included"
           yes={[
@@ -136,6 +139,10 @@ const toc = [
             'Your home folder (shown as ~, or %USERPROFILE% on Windows) and your user name.',
           ]}
         />
+        <ul>
+          <li><strong>Copy report</strong> copies it, so you can paste it into an email or message you write yourself.</li>
+          <li><strong>Save report…</strong> saves it as a text file you can attach. In the Mac app it goes to your Downloads folder.</li>
+        </ul>
         <p>From a terminal, <code>seggo feedback</code> prints the same report. See <a href="/docs/start/troubleshooting/">Troubleshooting and feedback</a>.</p>
       </PrivacySection>
 

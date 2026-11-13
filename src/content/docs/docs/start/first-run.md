@@ -1,27 +1,42 @@
 ---
 title: First run
-description: Open Seggo, follow the guided tour, and turn on your first tool.
+description: Open the Seggo app or run seggo open, follow the guided tour, and turn on your first tool.
 sidebar:
   order: 4
 ---
 
 ## Open Seggo
 
+**Mac app:** double-click **Seggo** in your Applications folder. Seggo opens
+in its own Mac window, with a Dock icon. No Terminal or browser tab is
+needed.
+
+Seggo's icon (two crossing lines) also sits in the menu bar at the top right
+of your screen. Click it to bring the window back (**Open Seggo**), see
+whether Seggo is running, show its log, open the same pages in your browser,
+or quit. **Cmd+W** closes the window but keeps Seggo running; **Cmd+Q**
+quits.
+
+**Terminal install or Windows:** run
+
 ```sh
 seggo open
 ```
 
-Your browser opens `http://127.0.0.1:7420/`. That address is your own
-computer: nothing is loaded from the internet.
+Your browser opens `http://127.0.0.1:7420/`.
 
-- Run `seggo open` again any time. If Seggo is already running, it opens the
-  same page instead of starting a second copy.
+Either way, Seggo's pages come from your own computer at
+`http://127.0.0.1`: nothing is loaded from the internet.
+
+- Opening Seggo again while it runs brings back the same Seggo instead of
+  starting a second copy.
 - `seggo open --no-browser` just prints the address.
-- Seggo keeps running until you log out.
+- Seggo keeps running until you quit it or log out.
 
 ## The guided tour
 
-The first time you open Seggo, a short tour starts. It has four steps:
+The first time you open Seggo, in the Mac app's window or your browser, a
+short tour starts. It has four steps:
 
 1. **Welcome.** What Seggo does, where it keeps its data on your computer,
    and that everything stays there.
@@ -37,7 +52,8 @@ The first time you open Seggo, a short tour starts. It has four steps:
 
 **Skip tour** is on every step. If you close it part way, it picks up where
 you left off next time. To see it again, click **Take the tour** in the
-sidebar, or run `seggo open --tour`.
+sidebar or under **Help and feedback** in Settings, or run
+`seggo open --tour`.
 
 ## Turn on your first tool
 

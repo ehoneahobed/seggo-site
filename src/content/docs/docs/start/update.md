@@ -7,6 +7,18 @@ sidebar:
 
 ## Install a newer version
 
+### Mac app
+
+1. Quit Seggo: press **Cmd+Q**, or choose **Quit Seggo** from its menu bar
+   icon.
+2. Open the new `.dmg` and drag **Seggo** onto **Applications** again,
+   choosing **Replace**.
+
+Your data and settings stay. If macOS asks for **Open Anyway** again, follow
+the same steps as the [first time](/docs/start/install-macos/#the-first-time-open-anyway).
+
+### Terminal install or Windows
+
 1. Download the newer package and unpack it.
 2. Run the installer again: `sh install.sh` on macOS, or `Install Seggo.cmd`
    on Windows.

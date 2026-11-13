@@ -7,6 +7,7 @@ import FeatureGroup from '../features/FeatureGroup.astro';
 import ContextMock from '../features/ContextMock.astro';
 import BoardMock from '../features/BoardMock.astro';
 import ChangeMock from '../features/ChangeMock.astro';
+import TeamMock from '../features/TeamMock.astro';
 
 const pickUp = [
   { name: 'Continue', body: 'Pick up any thread in another tool. Continue in lets you choose which one, and gives you a prompt to start it with.' },
@@ -21,6 +22,11 @@ const sideBySide = [
   { name: 'Checkpoints', body: 'Progress notes are saved as a tool works. If it stops (out of credits, a usage limit or a crash), you can pick up from the last checkpoint.' },
   { name: 'Take over', body: 'Hand a stuck or running task to another tool. It starts from the last checkpoint, not from scratch.' },
   { name: 'Start tools for me', body: 'Optional and off by default. Seggo can open a tool on a task for you, and shows the exact command first.' },
+];
+const team = [
+  { name: 'Peer review between tools', body: 'Give each tool a role, and let a different tool review finished work before it’s marked done. If it asks for changes, its notes go back to the tool that wrote it. You still give the final OK.' },
+  { name: 'Usage meter', body: 'See which tools are ready, busy, near a limit or resting until their reset, from what each tool records on your computer. Handoffs go to a tool with room left.' },
+  { name: 'Inbox and daily digest', body: 'A bell lists work that needs you, such as a review or a tool that hit its limit. Desktop alerts are optional and off by default. A daily digest sums up what finished, merged and is waiting.' },
 ];
 const control = [
   { name: 'Runs on your computer', body: 'No account. Your history and handoffs stay on your computer, and nothing is uploaded. The only internet request is an optional update check, off unless you turn it on.' },
@@ -44,7 +50,10 @@ const control = [
       <FeatureGroup id="f-side-by-side" title="Run tools side by side" intro="Put several tools on one project, like a small team, without them getting in each other’s way." features={sideBySide} flip>
         <BoardMock />
       </FeatureGroup>
-      <FeatureGroup id="f-control" title="You stay in control" intro="Seggo reads your tools’ history without changing it, and every change to your setup can be undone." features={control}>
+      <FeatureGroup id="f-team" title="A team that checks its work" intro="Tools check each other’s work, and Seggo tells you when something needs you." features={team}>
+        <TeamMock />
+      </FeatureGroup>
+      <FeatureGroup id="f-control" title="You stay in control" intro="Seggo reads your tools’ history without changing it, and every change to your setup can be undone." features={control} flip>
         <ChangeMock />
       </FeatureGroup>
     </div>
