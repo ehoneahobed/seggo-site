@@ -5,7 +5,7 @@
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 
-const site = Astro.site ?? new URL('https://seggo.vercel.app');
+const site = Astro.site ?? new URL('https://seggo.bozomalabs.com');
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL('/og.png', site).href;
 const imageAlt = 'Seggo: keep your work moving between AI tools.';
