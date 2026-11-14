@@ -23,5 +23,7 @@ npm run preview    # serves dist/
 ## Deploy
 
 Static output in `dist/`. On Vercel, import the repo and keep the defaults
-(`vercel.json` sets the Astro framework, `npm run build` and `dist`). Set the
-real domain in `astro.config.mjs` (`site`) first.
+(`vercel.json` sets the Astro framework, `npm run build` and `dist`). The live
+site is https://seggo.bozomalabs.com (set in `astro.config.mjs` as `site`).
+`vercel.json` also sends visits to `seggo.vercel.app` to the same path on
+that domain with a permanent (308) redirect.
