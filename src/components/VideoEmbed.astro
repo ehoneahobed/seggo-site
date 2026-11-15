@@ -1,0 +1,115 @@
+---
+// Click-to-play YouTube facade. Shows the poster and a play button, and only
+// loads the player after a click. Without JavaScript it is a plain link to
+// YouTube. Used on the homepage (DemoVideo.astro) and in the docs.
+interface Props {
+  title?: string;
+  size?: 'large' | 'small';
+  loading?: 'eager' | 'lazy';
+}
+
+const { title = 'Seggo demo video', size = 'large', loading = 'lazy' } = Astro.props;
+const VIDEO_ID = 'e3_kHhRiQmM';
+const watchUrl = `https://youtu.be/${VIDEO_ID}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+---
+<div class:list={['video-embed', `video-embed-${size}`, 'not-content']}>
+  <div class="video-frame" data-video-embed data-src={embedUrl} data-title={title}>
+    <a class="video-facade" href={watchUrl} target="_blank" rel="noopener">
+      <img
+        src="/demo-video-poster.png"
+        alt=""
+        width="1280"
+        height="720"
+        loading={loading}
+        decoding="async"
+      />
+      <span class="video-play" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"/></svg>
+      </span>
+      <span class="video-sr">Play: {title}</span>
+    </a>
+  </div>
+  <p class="video-note">
+    1 min 22 s, with captions.
+    <a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a>
+  </p>
+</div>
+
+<script>
+  function play(frame: HTMLElement) {
+    const src = frame.dataset.src;
+    if (!src || frame.querySelector('iframe')) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = frame.dataset.title || 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.replaceChildren(iframe);
+    iframe.focus();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((frame) => {
+    const link = frame.querySelector<HTMLAnchorElement>('.video-facade');
+    if (!link) return;
+    // The link is focusable and opens with Enter. Space should play it too, like a button.
+    link.setAttribute('role', 'button');
+    link.addEventListener('click', (event) => {
+      // Let Cmd/Ctrl/Shift/middle clicks open YouTube in a new tab as usual.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      play(frame);
+    });
+    link.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        play(frame);
+      }
+    });
+  });
+</script>
+
+<style>
+  .video-embed { margin: 0 auto; }
+  .video-embed-large { max-width: 60rem; }
+  .video-embed-small { max-width: 40rem; margin: 1.5rem 0 2rem; }
+
+  .video-frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border: 1px solid var(--seggo-line-strong); border-radius: var(--seggo-radius-lg);
+    background: var(--seggo-code-bg); box-shadow: var(--seggo-shadow);
+  }
+  .video-embed-small .video-frame { border-radius: var(--seggo-radius); }
+  .video-frame :global(iframe),
+  .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .video-facade { display: block; cursor: pointer; color: var(--seggo-on-accent); }
+  .video-facade:focus-visible { outline: 3px solid var(--seggo-accent); outline-offset: -3px; border-radius: inherit; }
+  .video-facade img {
+    display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; margin: 0;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  .video-play {
+    position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+    width: 4.5rem; height: 4.5rem; border-radius: 50%; transform: translate(-50%, -50%);
+    background: var(--seggo-accent); box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .video-play svg { margin-left: 4px; }
+  .video-embed-small .video-play { width: 3.5rem; height: 3.5rem; }
+  .video-facade:hover .video-play,
+  .video-facade:focus-visible .video-play { background: var(--seggo-accent-hover); transform: translate(-50%, -50%) scale(1.06); }
+  .video-facade:hover img { filter: brightness(0.92); }
+  @media (prefers-reduced-motion: reduce) {
+    .video-facade img, .video-play { transition: none; }
+  }
+
+  .video-sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .video-note { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--seggo-muted); text-align: center; }
+  .video-embed-small .video-note { text-align: left; }
+</style>

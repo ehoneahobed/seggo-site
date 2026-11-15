@@ -1,0 +1,21 @@
+---
+// Task 63 owns this component: the demo video under the hero.
+import VideoEmbed from '../VideoEmbed.astro';
+---
+<section id="demo" class="demo" aria-labelledby="demo-title">
+  <div class="container">
+    <div class="demo-head">
+      <p class="eyebrow">Demo</p>
+      <h2 id="demo-title" class="section-title">See it in 80 seconds</h2>
+      <p class="lede">Watch a task start in one tool and carry on in another, from where it stopped.</p>
+    </div>
+    <VideoEmbed title="Seggo demo: see it in 80 seconds" loading="eager" />
+  </div>
+</section>
+
+<style>
+  .demo { padding: 1rem 0 4.5rem; }
+  @media (min-width: 768px) { .demo { padding: 1.5rem 0 6rem; } }
+  .demo-head { text-align: center; margin: 0 auto 2rem; }
+  .demo-head .lede { margin: 0 auto; }
+</style>
