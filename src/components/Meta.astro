@@ -8,7 +8,7 @@ const { title, description } = Astro.props;
 const site = Astro.site ?? new URL('https://seggo.bozomalabs.com');
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL('/og.png', site).href;
-const imageAlt = 'Seggo: keep your work moving between AI tools.';
+const imageAlt = 'Seggo: your AIs, working as one team.';
 // The 404 page should never be indexed or claim a canonical address.
 const isNotFound = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
 ---

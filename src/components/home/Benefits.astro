@@ -1,0 +1,71 @@
+---
+// What changes for the person. Every line is backed by the app (Dec 2026):
+// per-turn saves through each AI's hooks, shared project memory in Claude Code,
+// Codex, Cursor and Gemini CLI, cross-review before you see a task, work sent
+// to an AI with room left, "Add to this plan", plans kept through a quit.
+const main = [
+  {
+    title: 'Limits stop nothing.',
+    body: 'When one AI runs out, another picks up where it left off. Stop at any moment and you lose one turn at most.',
+  },
+  {
+    title: 'One memory for every AI.',
+    body: 'Your project’s goal and decisions follow you between Claude Code, Codex, Cursor and Gemini CLI. You never explain it twice.',
+  },
+  {
+    title: 'A second opinion, every time.',
+    body: 'A different AI checks each finished task, and runs your tests, before it reaches you.',
+  },
+  {
+    title: 'Get what you pay for.',
+    body: 'Work goes to whichever AI has room, so the plans you already pay for get used instead of sitting idle.',
+  },
+  {
+    title: 'Change your mind mid-way.',
+    body: 'New idea? Add it while the work runs. Seggo fits it into the plan.',
+  },
+  {
+    title: 'Quit anytime.',
+    body: 'Close Seggo or restart your Mac. Your plans carry on when you open it again.',
+  },
+];
+const more = ['Several projects at once', 'Publish to GitHub in one click', 'Shows the space it uses, and frees it up'];
+---
+<section id="why" class="section why" aria-labelledby="why-title">
+  <div class="container">
+    <h2 id="why-title" class="big-title">No more starting over.</h2>
+    <p class="lede center">The things that used to stop your work now don’t.</p>
+    <ul class="grid">
+      {main.map((b) => (
+        <li>
+          <h3>{b.title}</h3>
+          <p>{b.body}</p>
+        </li>
+      ))}
+    </ul>
+    <ul class="more" aria-label="Also">
+      {more.map((m) => <li>{m}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why { background: var(--seggo-card); border-block: 1px solid var(--seggo-line); text-align: center; }
+  .grid {
+    list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; gap: 1px; text-align: left;
+    background: var(--seggo-line); border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius-lg); overflow: hidden;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .grid li { background: var(--seggo-card); padding: 2rem 1.75rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+  .grid p { margin: 0; color: var(--seggo-muted); }
+  .more {
+    list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 0.6rem;
+  }
+  .more li {
+    padding: 0.4rem 0.95rem; border-radius: 999px; background: var(--seggo-accent-soft);
+    color: var(--seggo-accent); font-size: 0.925rem; font-weight: 500;
+  }
+</style>
