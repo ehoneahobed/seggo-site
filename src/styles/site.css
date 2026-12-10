@@ -128,3 +128,10 @@ p { text-wrap: pretty; }
 .placeholder { padding: 4rem 0; }
 .placeholder h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; margin: 0 0 1rem; }
 .placeholder p { color: var(--seggo-muted); max-width: 40rem; }
+
+/* Large centred section titles on the homepage. */
+.big-title {
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em;
+  margin: 0 auto 1rem; text-align: center;
+}
+.lede.center { margin: 0 auto; text-align: center; }

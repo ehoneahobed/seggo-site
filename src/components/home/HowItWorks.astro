@@ -1,34 +1,27 @@
 ---
-// Task 1 owns this component. See PLAN.md.
+// Three steps, in the words a non-developer would use.
 const steps = [
   {
-    title: 'Work in one tool',
-    body: 'Use Claude Code, Codex, Cursor or another tool the way you already do. Seggo reads each tool’s history on your computer, read-only.',
+    title: 'Say what you want',
+    body: 'In plain words. Seggo drafts a plan you can change before anything starts.',
   },
   {
-    title: 'Seggo saves a handoff',
-    body: 'Your tool saves a short note through Seggo: what was done, what failed and what’s next. Checkpoints keep track of progress as it works.',
+    title: 'Your AIs share it',
+    body: 'Each task goes to an AI with room left, a few at a time. Each works on its own copy, so nobody gets in anyone’s way.',
   },
   {
-    title: 'Continue in another tool',
-    body: 'Open the thread and choose Continue in. Seggo gives you a prompt for the next tool, so it starts from the handoff, not from scratch.',
-  },
-  {
-    title: 'Or run tools side by side',
-    body: 'Add tasks to the project’s task board. Give each task to a tool. It works in its own task folder, and Working now warns you when two touch the same files.',
+    title: 'You check, then ship',
+    body: 'Another AI reviews every task first. Keep what you like and publish to GitHub in one click.',
   },
 ];
 ---
 <section id="how-it-works" class="section how" aria-labelledby="how-title">
   <div class="container">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-title" class="section-title">Stop in one tool. Pick up in the next.</h2>
-    <p class="lede">No account and no upload. Seggo shows its pages from your own computer, in its own Mac window or your browser.</p>
-
+    <h2 id="how-title" class="big-title">You set the goal.<br />They do the work.</h2>
     <ol class="steps">
       {steps.map((s, i) => (
-        <li class="step">
-          <span class="step-num" aria-hidden="true">{i + 1}</span>
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.body}</p>
         </li>
@@ -38,31 +31,16 @@ const steps = [
 </section>
 
 <style>
-  .how { border-top: 1px solid var(--seggo-line); }
+  .how { text-align: center; }
   .steps {
-    list-style: none; margin: 3rem 0 0; padding: 0;
-    display: grid; gap: 1rem; grid-template-columns: 1fr;
-    counter-reset: step;
+    list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; gap: 2.5rem;
+    text-align: left;
   }
-  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } }
-  .step {
-    position: relative; padding: 1.5rem; border-radius: var(--seggo-radius);
-    background: var(--seggo-card); border: 1px solid var(--seggo-line);
+  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .num {
+    display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--seggo-accent); color: var(--seggo-on-accent); font-weight: 700; margin-bottom: 1rem;
   }
-  .step:last-child { background: var(--seggo-accent-tint); border-color: var(--seggo-accent-soft); }
-  .step-num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 2rem; height: 2rem; margin-bottom: 1rem; border-radius: 50%;
-    background: var(--seggo-accent-soft); color: var(--seggo-accent); font-weight: 700; font-size: 0.95rem;
-  }
-  .step:last-child .step-num { background: var(--seggo-sand-soft); color: var(--seggo-sand); }
-  .step h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-  .step p { margin: 0; color: var(--seggo-muted); font-size: 0.975rem; }
-  @media (min-width: 1024px) {
-    .step:not(:last-child)::after {
-      content: ''; position: absolute; top: 2.5rem; right: -1.25rem; width: 1.25rem; height: 1px;
-      background: var(--seggo-line-strong);
-    }
-  }
+  h3 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+  p { margin: 0; color: var(--seggo-muted); font-size: 1.05rem; }
 </style>

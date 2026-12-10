@@ -1,0 +1,36 @@
+---
+// No price exists yet, so none is shown. Decided split (Obed, 2026-12-09):
+// handoff is free; Pro adds shared project memory and more.
+---
+<section id="pricing" class="section pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <h2 id="pricing-title" class="big-title">Simple pricing.</h2>
+    <p class="lede center">Everything is free during early access.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">Always free</p>
+        <p>Pick up in another AI the moment one stops, with nothing to copy or explain.</p>
+      </article>
+      <article class="plan is-pro">
+        <h3>Pro</h3>
+        <p class="price">Price to come</p>
+        <p>Shared project memory across every AI, and more as Seggo grows.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing { text-align: center; }
+  .plans { display: grid; gap: 1.25rem; margin: 3rem auto 0; max-width: 46rem; text-align: left; }
+  @media (min-width: 680px) { .plans { grid-template-columns: 1fr 1fr; } }
+  .plan {
+    padding: 2rem 1.75rem; border-radius: var(--seggo-radius-lg); border: 1px solid var(--seggo-line-strong);
+    background: var(--seggo-card);
+  }
+  .plan.is-pro { border-color: var(--seggo-accent); box-shadow: 0 0 0 1px var(--seggo-accent); }
+  h3 { margin: 0; font-size: 1.35rem; }
+  .price { margin: 0.25rem 0 1rem; font-weight: 600; color: var(--seggo-accent); }
+  .plan p:last-child { margin: 0; color: var(--seggo-muted); }
+</style>

@@ -1,0 +1,38 @@
+---
+// Which AIs do what, said exactly: Claude Code and Codex run plan tasks and
+// reviews; all four share project memory. Plus privacy, in two lines.
+---
+<section class="section works" aria-labelledby="works-title">
+  <div class="container works-grid">
+    <div>
+      <h2 id="works-title" class="section-title">Works with the AIs you have.</h2>
+      <p class="lede">
+        Claude Code and Codex take on the work. Cursor and Gemini CLI share the same project memory.
+        Seggo uses your own plans, so there is no extra AI bill.
+      </p>
+      <ul class="tools" aria-label="Supported AIs">
+        <li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Gemini CLI</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-title">Your code stays on your Mac.</h2>
+      <p class="lede">
+        No account and nothing uploaded. Seggo only sends your code to GitHub when you click Publish.
+      </p>
+      <p class="more-link"><a href="/privacy/">How Seggo handles your data <span aria-hidden="true">›</span></a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .works-grid { display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .works-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .tools { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tools li {
+    padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--seggo-line-strong);
+    background: var(--seggo-card); font-weight: 600; font-size: 0.95rem;
+  }
+  .more-link { margin: 1.5rem 0 0; font-weight: 600; }
+  .more-link a { text-decoration: none; }
+  .more-link a:hover { text-decoration: underline; }
+</style>

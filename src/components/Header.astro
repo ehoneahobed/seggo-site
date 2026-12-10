@@ -2,7 +2,8 @@
 // SHARED FILE: the site navigation. Task 1 owns it. Links for pages other
 // tasks build are already here, so no other task needs to edit this file.
 const links = [
-  { href: '/#features', label: 'Features' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#pricing', label: 'Pricing' },
   { href: '/privacy/', label: 'Privacy' },
   { href: '/docs/', label: 'Docs' },
 ];
@@ -22,7 +23,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
         <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
       ))}
       <li class="nav-cta">
-        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Join the pilot</a>
+        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Get early access</a>
       </li>
     </ul>
   </nav>
