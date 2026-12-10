@@ -1,6 +1,6 @@
 ---
-// No price exists yet, so none is shown. Decided split (Obed, 2026-12-09):
-// handoff is free; Pro adds shared project memory and more.
+// No price exists yet, so none is shown. Split (Obed, 2026-12-10): handoff and
+// shared project memory are free; Pro is Seggo running your AIs on a plan for you.
 ---
 <section id="pricing" class="section pricing" aria-labelledby="pricing-title">
   <div class="container">
@@ -10,12 +10,19 @@
       <article class="plan">
         <h3>Free</h3>
         <p class="price">Always free</p>
-        <p>Pick up in another AI the moment one stops, with nothing to copy or explain.</p>
+        <ul>
+          <li>Pick up in another AI the moment one stops</li>
+          <li>One shared memory for every AI on your project</li>
+        </ul>
       </article>
       <article class="plan is-pro">
         <h3>Pro</h3>
         <p class="price">Price to come</p>
-        <p>Shared project memory across every AI, and more as Seggo grows.</p>
+        <ul>
+          <li>Turn a goal into a plan your AIs work through</li>
+          <li>Several AIs working side by side</li>
+          <li>Every task checked by a second AI</li>
+        </ul>
       </article>
     </div>
   </div>
@@ -31,6 +38,11 @@
   }
   .plan.is-pro { border-color: var(--seggo-accent); box-shadow: 0 0 0 1px var(--seggo-accent); }
   h3 { margin: 0; font-size: 1.35rem; }
-  .price { margin: 0.25rem 0 1rem; font-weight: 600; color: var(--seggo-accent); }
-  .plan p:last-child { margin: 0; color: var(--seggo-muted); }
+  .price { margin: 0.25rem 0 1.25rem; font-weight: 600; color: var(--seggo-accent); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; color: var(--seggo-muted); }
+  li { padding-left: 1.5rem; position: relative; }
+  li::before {
+    content: ""; position: absolute; left: 0.2rem; top: 0.55em; width: 0.5rem; height: 0.28rem;
+    border-left: 2px solid var(--seggo-accent); border-bottom: 2px solid var(--seggo-accent); transform: rotate(-45deg);
+  }
 </style>
