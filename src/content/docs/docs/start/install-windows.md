@@ -26,14 +26,22 @@ In File Explorer, right-click the zip, choose **Extract All…**, then
 ## 3. Put the Seggo folder where it can stay
 
 The zip holds one folder, **Seggo**. Move it somewhere it can stay, such as
-your Documents folder. Seggo connects your AI apps to `seggo.exe` in that
-folder, so if you move it later, open Seggo again and it reconnects them.
+your Documents folder. Your AI apps connect to the programs in its
+**helpers** folder, so if you move it later, open Seggo again and it
+reconnects them.
 
 ## 4. Open Seggo
 
-Double-click **seggo.exe** in the Seggo folder. Seggo opens in your browser
-at `http://127.0.0.1:7420/`. Double-click it again whenever you want to open
-Seggo.
+Double-click **Seggo.exe** in the Seggo folder. Seggo opens in its own
+window, with its icon in the taskbar, and adds a **Seggo** shortcut to the
+Start menu. Next time, search for Seggo in the Start menu.
+
+Closing the window quits Seggo and stops the AIs it started. Plans carry on
+where they left off the next time you open it.
+
+Seggo's window uses Microsoft Edge WebView2, which comes with Windows 11 and
+up-to-date Windows 10. On a PC without it, Seggo opens in your browser
+instead.
 
 ## If Windows blocks it
 
@@ -42,7 +50,7 @@ Seggo.
 - **Smart App Control** (Windows 11), or your company's device policy, may
   block unsigned programs with no way past. If so, ask whoever manages your
   PC, or wait for a signed build.
-- If your antivirus blocks the download or quarantines `seggo.exe`, please
+- If your antivirus blocks the download or quarantines a Seggo file, please
   don't turn it off for Seggo. [Send feedback](/docs/start/troubleshooting/)
   instead, so we can fix it.
 

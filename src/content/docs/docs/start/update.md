@@ -21,13 +21,13 @@ the same steps as the [first time](/docs/start/install-macos/#the-first-time-ope
 
 1. Download the newer package and unpack it.
 2. On macOS, run the installer again: `sh install.sh`. On Windows, close
-   Seggo, then replace the files in your Seggo folder with the new ones.
+   Seggo's window, then replace your Seggo folder's contents with the new
+   ones, in the same place.
 
 It replaces the program in place and keeps your data and settings.
 
-If Seggo is open, the new version is used the next time it starts. To restart
-it now, log out and back in (or, on Windows, end `seggo.exe` in Task Manager),
-then run `seggo open`.
+On macOS, if Seggo is open, the new version is used the next time it starts.
+To restart it now, log out and back in, then run `seggo open`.
 
 Check which version you have with `seggo --version`.
 
