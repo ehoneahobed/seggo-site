@@ -1,0 +1,35 @@
+---
+// Planned, not shipped (spec "Seggo without opening Seggo", 2026-12-11). Keep
+// every item here marked as coming until it ships in a download.
+const items = [
+  { title: 'Runs in the background', body: 'Seggo starts at login with no window. You open it for history and settings, not daily work.' },
+  { title: 'A briefing in every session', body: 'What the other AIs did last, uncommitted work and review findings, before you type a word.' },
+  { title: '/seggo-review', body: 'Ask a different AI to review your changes. Its findings come back in the same chat.' },
+  { title: 'Automatic commit reviews', body: 'Bigger commits get a background review by another AI, with a daily cap, and never by an AI near its limit.' },
+];
+---
+<section class="section soon" aria-labelledby="soon-title">
+  <div class="container">
+    <p class="tag">Coming soon</p>
+    <h2 id="soon-title" class="big-title">Soon you won’t open Seggo at all.</h2>
+    <p class="lede center">Everything will happen inside the tools you already use.</p>
+    <ul class="list">
+      {items.map((i) => (
+        <li><h3>{i.title}</h3><p>{i.body}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .soon { text-align: center; }
+  .tag {
+    display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.85rem; border-radius: 999px;
+    background: var(--seggo-sand-soft); color: var(--seggo-sand); font-weight: 600; font-size: 0.85rem;
+  }
+  .list { list-style: none; margin: 3rem auto 0; padding: 0; display: grid; gap: 2rem 3rem; max-width: 56rem; text-align: left; }
+  @media (min-width: 720px) { .list { grid-template-columns: 1fr 1fr; } }
+  .list li { padding-left: 1.25rem; border-left: 2px solid var(--seggo-line-strong); }
+  h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .list p { margin: 0; color: var(--seggo-muted); }
+</style>

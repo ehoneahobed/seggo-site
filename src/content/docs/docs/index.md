@@ -9,6 +9,10 @@ project, and check each other's work. You look at the result and add it to
 your project with one click. Nothing changes in your project until you say
 so.
 
+You can do it without leaving your AI: type `/seggo-plan` in Claude Code,
+Codex or Gemini CLI, or ask "what is Seggo doing?". See
+[Use Seggo from your AI](/docs/plans/in-your-tools/).
+
 Seggo also keeps one shared memory for your AIs. When one stops, because you
 switch, it runs out of credits, or you want a second opinion, the next one
 picks up where it left off instead of starting over.
@@ -38,6 +42,7 @@ you the first time. [How to open Seggo](/open/) shows what to click.
 | **Handoff and shared memory** | Every AI you connect reads and saves the same project memory, so any of them can carry on another's work. Free. |
 | **Plans from a goal** | Seggo turns a goal into tasks and runs them. Pro. |
 | **AIs side by side** | Up to three tasks at once, each AI in its own copy of your project. Pro. |
+| **Watch and take over** | Follow any AI live, or take its task into your own terminal or IDE. |
 | **Cross-review** | One AI checks another's work before you see it. An AI never reviews its own. Pro. |
 
 Everything is free during early access.

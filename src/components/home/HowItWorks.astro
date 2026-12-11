@@ -1,23 +1,24 @@
 ---
-// Three steps, in the words a non-developer would use.
+// Three steps, from inside the developer's own tool. All shipped (Dec 11 2026):
+// memory hooks, /seggo-plan, plan runner in worktrees, Watch, Take over, review.
 const steps = [
   {
-    title: 'Say what you want',
-    body: 'In plain words. Seggo drafts a plan you can change before anything starts.',
+    title: 'Every session starts in the know',
+    body: 'Turn on shared memory once. Each new session in Claude Code, Codex, Gemini CLI or Cursor starts with your project’s goal, decisions and where the last AI stopped.',
   },
   {
-    title: 'Your AIs share it',
-    body: 'Each task goes to an AI with room left, a few at a time. Each works on its own copy, so nobody gets in anyone’s way.',
+    title: 'Plan from the chat',
+    body: 'Type /seggo-plan and a goal. Your AI reads the code and drafts small tasks. Approve them and they run side by side, each in its own git worktree.',
   },
   {
-    title: 'You check, then ship',
-    body: 'Another AI reviews every task first. Keep what you like and publish to GitHub in one click.',
+    title: 'Watch, take over, ship',
+    body: 'Follow any AI live, or take a task into your own terminal or IDE. A different AI reviews each task before you merge or publish.',
   },
 ];
 ---
 <section id="how-it-works" class="section how" aria-labelledby="how-title">
   <div class="container">
-    <h2 id="how-title" class="big-title">You set the goal.<br />They do the work.</h2>
+    <h2 id="how-title" class="big-title">Start in your tool.<br />Finish as a team.</h2>
     <ol class="steps">
       {steps.map((s, i) => (
         <li>

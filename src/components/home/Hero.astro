@@ -1,20 +1,16 @@
 ---
-// Homepage hero. The promise, one line of how, one action. The plan card is
-// an illustration with made-up example data (example-app).
-const tasks = [
-  { title: 'Booking form', ai: 'Claude Code', state: 'checked', note: 'Checked by Codex' },
-  { title: 'Calendar sync', ai: 'Codex', state: 'working', note: 'Took over from Claude Code' },
-  { title: 'Confirmation emails', ai: 'Claude Code', state: 'working', note: 'Working' },
-  { title: 'Tests for the booking page', ai: null, state: 'waiting', note: 'Starts after the form' },
-];
+// Homepage hero for developers with several AI subscriptions. The terminal is
+// an illustration with made-up example data (example-app). Every line in it is
+// something Seggo does today: memory at session start (hooks), /seggo-plan,
+// and "what is Seggo doing?" (plan_status).
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-inner">
     <p class="badge">Early access for Mac</p>
     <h1 id="hero-title">Your AIs, working as one&nbsp;team.</h1>
     <p class="hero-lede">
-      Tell Seggo what you want built. It shares the work across the AIs you already pay for,
-      has each one check another's work, and keeps going when one runs out.
+      Claude Code, Codex, Gemini CLI and Cursor share one memory, split the work and check
+      each other. You stay in the tool you already use.
     </p>
     <div class="hero-actions">
       <a class="button button-large" href="/download/">Download for Mac</a>
@@ -22,27 +18,22 @@ const tasks = [
     </div>
 
     <figure class="hero-visual">
-      <div class="plan" aria-hidden="true">
-        <div class="plan-head">
-          <div>
-            <p class="plan-label">Goal</p>
-            <p class="plan-goal">Let customers book a visit online</p>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>Claude Code · example-app</span></div>
+        <div class="term-body">
+          <p class="sys">Seggo: project memory loaded. Codex last worked on the webhook handler.</p>
+          <p class="you"><span>›</span> /seggo-plan add Stripe checkout</p>
+          <p class="ai">Read 23 files. Sent Seggo a plan of 4 tasks to approve.</p>
+          <p class="you"><span>›</span> what is Seggo doing?</p>
+          <div class="ai">
+            <p>2 tasks working, 1 being checked.</p>
+            <ul>
+              <li><b>Codex</b> Webhook handler · 3 files changed</li>
+              <li><b>Claude Code</b> Checkout page · writing tests</li>
+              <li><b>Codex</b> checking Price table</li>
+            </ul>
           </div>
-          <p class="plan-project">example-app</p>
-        </div>
-        <ul class="plan-tasks">
-          {tasks.map((t) => (
-            <li class={`task is-${t.state}`}>
-              <span class="task-dot"></span>
-              <span class="task-title">{t.title}</span>
-              <span class="task-note">{t.note}</span>
-              {t.ai ? <span class="task-ai">{t.ai}</span> : <span class="task-ai is-empty">Next</span>}
-            </li>
-          ))}
-        </ul>
-        <div class="plan-foot">
-          <span>2 working · 1 ready for you</span>
-          <span class="plan-button">Review</span>
+          <p class="you cursor"><span>›</span> </p>
         </div>
       </div>
       <figcaption>Illustration with made-up example data.</figcaption>
@@ -57,7 +48,6 @@ const tasks = [
   }
   @media (min-width: 900px) { .hero { padding: 7rem 0 5.5rem; } }
   .hero-inner { display: flex; flex-direction: column; align-items: center; }
-
   .badge {
     margin: 0 0 1.5rem; padding: 0.3rem 0.85rem; border-radius: 999px;
     border: 1px solid var(--seggo-line-strong); background: var(--seggo-card);
@@ -69,58 +59,35 @@ const tasks = [
   }
   .hero-lede {
     font-size: clamp(1.125rem, 1.9vw, 1.375rem); line-height: 1.5; color: var(--seggo-muted);
-    max-width: 36rem; margin: 0 auto 2.25rem;
+    max-width: 38rem; margin: 0 auto 2.25rem;
   }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
   .button-large { min-height: 52px; padding: 0.8rem 1.75rem; font-size: 1.05rem; }
   .text-link { font-weight: 600; text-decoration: none; font-size: 1.05rem; }
   .text-link:hover { text-decoration: underline; }
-
-  .hero-visual { margin: 4rem 0 0; width: 100%; max-width: 40rem; }
-  .plan {
-    text-align: left; border: 1px solid var(--seggo-line-strong); border-radius: var(--seggo-radius-lg);
-    background: var(--seggo-card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 60px -20px rgb(26 79 73 / 0.25);
-    overflow: hidden;
-  }
-  .plan-head {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--seggo-line);
-  }
-  .plan-label {
-    margin: 0 0 0.2rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--seggo-muted);
-  }
-  .plan-goal { margin: 0; font-weight: 600; font-size: 1.05rem; }
-  .plan-project { white-space: nowrap; margin: 0.15rem 0 0; font-family: var(--seggo-mono); font-size: 0.8rem; color: var(--seggo-muted); }
-  .plan-tasks { list-style: none; margin: 0; padding: 0.5rem 0; }
-  .task {
-    display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "dot title ai" ". note note";
-    column-gap: 0.75rem; row-gap: 0.1rem; align-items: center; padding: 0.7rem 1.5rem;
-  }
-  @media (min-width: 560px) {
-    .task { grid-template-columns: auto 1fr auto auto; grid-template-areas: "dot title note ai"; }
-  }
-  .task-dot { grid-area: dot; width: 9px; height: 9px; border-radius: 50%; background: var(--seggo-line-strong); }
-  .is-checked .task-dot { background: var(--seggo-accent); }
-  .is-working .task-dot { background: var(--seggo-sand); box-shadow: 0 0 0 4px var(--seggo-sand-soft); }
-  .task-title { grid-area: title; font-weight: 500; }
-  .is-waiting .task-title { color: var(--seggo-muted); }
-  .task-note { grid-area: note; font-size: 0.85rem; color: var(--seggo-muted); }
-  .is-checked .task-note { color: var(--seggo-accent); font-weight: 500; }
-  .task-ai {
-    grid-area: ai; justify-self: end; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.78rem;
-    font-weight: 600; background: var(--seggo-accent-soft); color: var(--seggo-accent); white-space: nowrap;
-  }
-  .task-ai.is-empty { background: transparent; color: var(--seggo-muted); font-weight: 500; }
-  .plan-foot {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1rem 1.5rem; border-top: 1px solid var(--seggo-line); background: var(--seggo-accent-tint);
-    font-size: 0.875rem; color: var(--seggo-muted);
-  }
-  .plan-button {
-    padding: 0.35rem 1rem; border-radius: 999px; background: var(--seggo-accent);
-    color: var(--seggo-on-accent); font-weight: 600;
-  }
-  figcaption { margin-top: 0.85rem; font-size: 0.8rem; color: var(--seggo-muted); }
   @media (max-width: 420px) { .hero-actions .button { width: 100%; } }
+
+  .hero-visual { margin: 4rem 0 0; width: 100%; max-width: 44rem; }
+  .term {
+    text-align: left; border-radius: var(--seggo-radius-lg); overflow: hidden;
+    background: var(--seggo-code-bg); color: var(--seggo-code-ink); border: 1px solid #2a2e35;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 30px 70px -24px rgb(26 79 73 / 0.45);
+    font-family: var(--seggo-mono); font-size: 0.875rem; line-height: 1.6;
+  }
+  .term-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1rem; border-bottom: 1px solid #2a2e35; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; }
+  .term-bar span { margin-left: 0.6rem; font-size: 0.78rem; color: #9aa0a6; font-family: var(--seggo-font); }
+  .term-body { padding: 1.25rem 1.4rem 1.4rem; }
+  .term-body p { margin: 0 0 0.6rem; }
+  .sys { color: #7cc4b8; }
+  .you { color: #f3efe8; font-weight: 600; }
+  .you span { color: #c9a46c; margin-right: 0.35rem; }
+  .ai, .ai p { color: #b9bec4; }
+  .ai ul { list-style: none; margin: 0 0 0.6rem; padding: 0 0 0 1rem; }
+  .ai b { display: inline-block; min-width: 7.5rem; color: #7cc4b8; font-weight: 600; }
+  @media (max-width: 520px) { .ai b { display: block; min-width: 0; } .term { font-size: 0.8rem; } }
+  .cursor::after { content: ""; display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.15em; background: #c9a46c; }
+  @media (prefers-reduced-motion: no-preference) { .cursor::after { animation: blink 1.1s steps(1) infinite; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  figcaption { margin-top: 0.85rem; font-size: 0.8rem; color: var(--seggo-muted); }
 </style>
