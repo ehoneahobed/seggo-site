@@ -1,0 +1,192 @@
+---
+// How to open an unsigned pilot build. The pictures are simplified drawings of
+// the real macOS and Windows screens, so they stay readable in light and dark.
+import Base from '../layouts/Base.astro';
+import { MAC_URL, WINDOWS_URL } from '../downloads';
+---
+<Base
+  title="How to open Seggo"
+  description="Seggo isn't signed by Apple or Microsoft yet. Here's the one extra click your computer asks for the first time."
+>
+  <section class="open">
+    <div class="container narrow">
+      <h1>How to open Seggo</h1>
+      <p class="lede center">
+        Seggo isn’t signed by Apple or Microsoft yet, so your computer checks with you the first time.
+        It takes a minute, and you only do it once.
+      </p>
+      <nav class="jump" aria-label="Choose your computer">
+        <a href="#mac">Mac</a><a href="#windows">Windows</a>
+      </nav>
+
+      <h2 id="mac" class="os-title">Mac</h2>
+      <ol class="steps">
+        <li>
+          <div class="text">
+            <h3>Drag Seggo to Applications</h3>
+            <p>Open the <a href={MAC_URL}>file you downloaded</a>. In the window that appears, drag Seggo onto the Applications folder.</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>Seggo</span></div>
+              <div class="dmg">
+                <div class="icon"><img src="/favicon.svg" alt="" width="44" height="44" /><b>Seggo</b></div>
+                <svg width="60" height="16" viewBox="0 0 60 16"><path d="M2 8h52m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="icon"><span class="folder"></span><b>Applications</b></div>
+              </div>
+            </div>
+          </figure>
+        </li>
+        <li>
+          <div class="text">
+            <h3>Open it, then click Done</h3>
+            <p>Double-click Seggo in Applications. macOS says it can’t verify Seggo. Click <strong>Done</strong>. Don’t move it to the Bin.</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="alert">
+              <img src="/favicon.svg" alt="" width="40" height="40" />
+              <p class="t">“Seggo” Not Opened</p>
+              <p class="s">Apple could not verify “Seggo” is free of malware that may harm your Mac or compromise your privacy.</p>
+              <span class="btn is-hot">Done</span>
+              <span class="btn">Move to Bin</span>
+            </div>
+          </figure>
+        </li>
+        <li>
+          <div class="text">
+            <h3>Click Open Anyway</h3>
+            <p>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>. Scroll down to Security and click <strong>Open Anyway</strong> next to Seggo.</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="win">
+              <div class="bar"><i></i><i></i><i></i><span>Privacy &amp; Security</span></div>
+              <div class="settings">
+                <p class="sec">Security</p>
+                <div class="row">
+                  <span>“Seggo” was blocked to protect your Mac.</span>
+                  <span class="btn is-hot">Open Anyway</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </li>
+        <li>
+          <div class="text">
+            <h3>Confirm, and you’re in</h3>
+            <p>Use your password or Touch ID, then choose <strong>Open</strong>. From now on Seggo opens like any other app.</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="done"><img src="/favicon.svg" alt="" width="56" height="56" /><span>Seggo is open</span></div>
+          </figure>
+        </li>
+      </ol>
+
+      <h2 id="windows" class="os-title">Windows <span class="tag">Experimental</span></h2>
+      <ol class="steps">
+        <li>
+          <div class="text">
+            <h3>Extract the zip</h3>
+            <p>Right-click the <a href={WINDOWS_URL}>file you downloaded</a>, choose <strong>Extract All</strong>, then <strong>Extract</strong>.</p>
+          </div>
+        </li>
+        <li>
+          <div class="text">
+            <h3>Run the installer</h3>
+            <p>In the new folder, double-click <strong>Install Seggo.cmd</strong>. If a blue window says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+          </div>
+          <figure class="pic" aria-hidden="true">
+            <div class="smart">
+              <p class="t">Windows protected your PC</p>
+              <p class="s">Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p>
+              <p class="s"><u>More info</u></p>
+              <div class="smart-btns"><span class="wbtn is-hot">Run anyway</span><span class="wbtn">Don’t run</span></div>
+            </div>
+          </figure>
+        </li>
+        <li>
+          <div class="text">
+            <h3>Open Seggo</h3>
+            <p>Open a new PowerShell or Terminal window and type <code>seggo open</code>. Seggo opens in your browser.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="safe">
+        <p><strong>Only do this for Seggo downloaded from this website.</strong> Stuck? Use <strong>Send feedback</strong> inside Seggo, or the <a href="/docs/start/install/">full install guide</a>.</p>
+      </div>
+      <p class="fine">Pictures are simplified. Your screens may look a little different.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .open { padding: clamp(3.5rem, 8vw, 6rem) 0 5rem; }
+  .narrow { max-width: 56rem; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -0.035em; margin: 0 0 0.75rem; text-align: center; }
+  .jump { display: flex; justify-content: center; gap: 0.5rem; margin: 2rem 0 0; }
+  .jump a {
+    padding: 0.45rem 1.1rem; border-radius: 999px; border: 1px solid var(--seggo-line-strong);
+    color: var(--seggo-ink); text-decoration: none; font-weight: 600;
+  }
+  .jump a:hover { border-color: var(--seggo-accent); color: var(--seggo-accent); }
+  .os-title { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin: 4.5rem 0 1.5rem; letter-spacing: -0.02em; }
+  .tag {
+    vertical-align: middle; margin-left: 0.5rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.8rem;
+    font-weight: 600; letter-spacing: 0; background: var(--seggo-sand-soft); color: var(--seggo-sand);
+  }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .steps > li {
+    counter-increment: s; display: grid; gap: 1.5rem; align-items: center; padding: 1.75rem;
+    border: 1px solid var(--seggo-line); border-radius: var(--seggo-radius-lg); background: var(--seggo-card);
+  }
+  @media (min-width: 760px) { .steps > li:has(.pic) { grid-template-columns: 1fr 1.1fr; } }
+  .text h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+  .text h3::before {
+    content: counter(s); display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-right: 0.6rem;
+    border-radius: 50%; background: var(--seggo-accent); color: var(--seggo-on-accent); font-size: 0.9rem;
+  }
+  .text p { margin: 0; color: var(--seggo-muted); }
+  .text strong { color: var(--seggo-ink); }
+  .pic { margin: 0; display: flex; justify-content: center; font-size: 0.8rem; color: var(--seggo-ink); }
+
+  /* Simplified Mac window */
+  .win { width: 100%; max-width: 22rem; border: 1px solid var(--seggo-line-strong); border-radius: 12px; background: var(--seggo-paper); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--seggo-line); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--seggo-line-strong); }
+  .bar span { margin-left: 0.5rem; font-weight: 600; color: var(--seggo-muted); }
+  .dmg { display: flex; align-items: center; justify-content: space-around; padding: 1.5rem 1rem; color: var(--seggo-muted); }
+  .icon { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .icon b { font-weight: 500; color: var(--seggo-ink); }
+  .folder { width: 44px; height: 36px; border-radius: 6px; background: #5aa9e6; position: relative; margin-top: 8px; }
+  .folder::before { content: ""; position: absolute; left: 0; top: -6px; width: 18px; height: 8px; border-radius: 3px 3px 0 0; background: #5aa9e6; }
+  .alert {
+    width: 15rem; padding: 1.25rem 1rem 1rem; border-radius: 14px; text-align: center; background: var(--seggo-paper);
+    border: 1px solid var(--seggo-line-strong); box-shadow: var(--seggo-shadow);
+  }
+  .alert .t { margin: 0.5rem 0 0.3rem; font-weight: 700; font-size: 0.9rem; }
+  .alert .s { margin: 0 0 0.9rem; color: var(--seggo-muted); line-height: 1.35; }
+  .btn { display: block; padding: 0.35rem; border-radius: 7px; margin-top: 0.35rem; background: var(--seggo-line); font-weight: 500; }
+  .btn.is-hot { background: var(--seggo-accent); color: var(--seggo-on-accent); outline: 3px solid var(--seggo-sand); outline-offset: 2px; }
+  .settings { padding: 1rem; }
+  .sec { margin: 0 0 0.5rem; font-weight: 700; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem;
+    border-radius: 9px; background: var(--seggo-card); border: 1px solid var(--seggo-line);
+  }
+  .row .btn { margin: 0; padding: 0.3rem 0.7rem; white-space: nowrap; }
+  .done { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.95rem; }
+
+  /* Simplified SmartScreen window */
+  .smart { width: 100%; max-width: 22rem; padding: 1.25rem; background: #1f5fa8; color: #fff; border-radius: 4px; }
+  .smart .t { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 600; }
+  .smart .s { margin: 0 0 0.5rem; opacity: 0.92; line-height: 1.35; }
+  .smart u { outline: 3px solid var(--seggo-sand); outline-offset: 2px; }
+  .smart-btns { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+  .wbtn { padding: 0.35rem 0.9rem; border: 1px solid #fff; }
+  .wbtn.is-hot { background: #fff; color: #1f5fa8; font-weight: 600; outline: 3px solid var(--seggo-sand); outline-offset: 2px; }
+
+  .safe { margin-top: 3rem; padding: 1.25rem 1.5rem; border-radius: var(--seggo-radius-lg); background: var(--seggo-accent-soft); }
+  .safe p { margin: 0; }
+  .fine { margin: 1rem 0 0; text-align: center; font-size: 0.85rem; color: var(--seggo-muted); }
+  code { padding: 0.1rem 0.35rem; border-radius: 5px; background: var(--seggo-paper); border: 1px solid var(--seggo-line); }
+</style>
