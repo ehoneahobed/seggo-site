@@ -23,7 +23,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
         <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
       ))}
       <li class="nav-cta">
-        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Get early access</a>
+        <a class="button button-small" href="/download/" aria-current={isCurrent('/download/') ? 'page' : undefined}>Download</a>
       </li>
     </ul>
   </nav>
