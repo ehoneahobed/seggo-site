@@ -1,32 +1,33 @@
 ---
 // What changes for the developer. Every line is shipped (Dec 11 2026):
 // per-turn saves through each AI's hooks, shared memory in Claude Code, Codex,
-// Gemini CLI and Cursor, cross-review of plan tasks, work sent to an AI with
-// room left, Watch (live feed), Take over (task copy opens in your tool).
+// Gemini CLI and Cursor, cross-review of plan tasks and commits (max 10 a day
+// per AI), work sent to an AI with room left, Watch, Take over, background
+// Seggo from login.
 const main = [
   {
     title: 'Limits stop nothing.',
-    body: 'When one AI runs out, another picks up where it left off. Stop at any moment and you lose one turn at most.',
+    body: 'When one AI runs out, the next session in any other tool picks up where it stopped. Stop at any moment and you lose one turn at most.',
   },
   {
     title: 'One memory, every AI.',
     body: 'Goal, decisions and open work follow you between Claude Code, Codex, Gemini CLI and Cursor. You never explain it twice.',
   },
   {
-    title: 'A second opinion on every task.',
-    body: 'A different AI reviews each finished task, and runs your tests, before it reaches you. No AI reviews its own work.',
+    title: 'A second opinion on everything.',
+    body: 'Plan tasks and bigger commits get a read-only review by a different AI. No AI reviews its own work, and nothing is fixed without your yes.',
   },
   {
     title: 'Use every plan you pay for.',
     body: 'Work goes to whichever AI has room, so your Claude and ChatGPT subscriptions both get used instead of sitting idle.',
   },
   {
-    title: 'Watch it work.',
-    body: 'See each AI’s output and the files it has changed, live, while the task runs.',
+    title: 'Watch, or take over.',
+    body: 'See each AI’s output live, or stop it and carry on in your own terminal or IDE, in the same worktree.',
   },
   {
-    title: 'Take over anytime.',
-    body: 'Stop an AI mid-task and carry on in your own terminal or IDE, in the same worktree. Hand it back when you’re done.',
+    title: 'Never open Seggo.',
+    body: 'It starts at login with no window. Plans, reviews and status keep working while you stay in your tools.',
   },
 ];
 const more = ['Several projects at once', 'Plans survive quits and restarts', 'Publish to GitHub in one click', 'Frees up the space it uses'];

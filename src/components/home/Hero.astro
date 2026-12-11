@@ -1,19 +1,18 @@
 ---
 // Homepage hero for developers with several AI subscriptions. The terminal is
 // an illustration with made-up example data (example-app). Every line in it is
-// something Seggo does today: memory at session start (hooks), /seggo-plan,
-// and "what is Seggo doing?" (plan_status).
+// shipped: the session briefing, /seggo-plan, /seggo-go and /seggo-status.
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-inner">
-    <p class="badge">Early access for Mac</p>
+    <p class="badge">Early access for Mac and Windows</p>
     <h1 id="hero-title">Your AIs, working as one&nbsp;team.</h1>
     <p class="hero-lede">
-      Claude Code, Codex, Gemini CLI and Cursor share one memory, split the work and check
-      each other. You stay in the tool you already use.
+      Claude Code, Codex, Gemini CLI and Cursor share one memory, split the work and review
+      each other. You stay in the tool you already use. Seggo runs in the background.
     </p>
     <div class="hero-actions">
-      <a class="button button-large" href="/download/">Download for Mac</a>
+      <a class="button button-large" href="/download/">Download Seggo</a>
       <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">›</span></a>
     </div>
 
@@ -21,16 +20,16 @@
       <div class="term" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i><span>Claude Code · example-app</span></div>
         <div class="term-body">
-          <p class="sys">Seggo: project memory loaded. Codex last worked on the webhook handler.</p>
+          <p class="sys">Seggo: Codex stopped mid-way on the webhook handler. Codex reviewed your last commit: 2 findings.</p>
           <p class="you"><span>›</span> /seggo-plan add Stripe checkout</p>
-          <p class="ai">Read 23 files. Sent Seggo a plan of 4 tasks to approve.</p>
-          <p class="you"><span>›</span> what is Seggo doing?</p>
+          <p class="ai">Read 23 files and drafted 4 tasks. Run them with /seggo-go.</p>
+          <p class="you"><span>›</span> /seggo-go</p>
+          <p class="ai">Started. 2 tasks at a time, each in its own worktree.</p>
+          <p class="you"><span>›</span> /seggo-status</p>
           <div class="ai">
-            <p>2 tasks working, 1 being checked.</p>
             <ul>
               <li><b>Codex</b> Webhook handler · 3 files changed</li>
               <li><b>Claude Code</b> Checkout page · writing tests</li>
-              <li><b>Codex</b> checking Price table</li>
             </ul>
           </div>
           <p class="you cursor"><span>›</span> </p>

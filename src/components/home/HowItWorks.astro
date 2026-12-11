@@ -1,18 +1,19 @@
 ---
 // Three steps, from inside the developer's own tool. All shipped (Dec 11 2026):
-// memory hooks, /seggo-plan, plan runner in worktrees, Watch, Take over, review.
+// briefing hooks, /seggo-plan and /seggo-go, plan runner in worktrees,
+// cross-review of tasks, automatic commit reviews and /seggo-review.
 const steps = [
   {
-    title: 'Every session starts in the know',
-    body: 'Turn on shared memory once. Each new session in Claude Code, Codex, Gemini CLI or Cursor starts with your project’s goal, decisions and where the last AI stopped.',
+    title: 'Every session starts briefed',
+    body: 'Turn it on once. Each new session knows the project, what your other AIs did, uncommitted work and any reviews waiting for you.',
   },
   {
-    title: 'Plan from the chat',
-    body: 'Type /seggo-plan and a goal. Your AI reads the code and drafts small tasks. Approve them and they run side by side, each in its own git worktree.',
+    title: 'Plan and run from the chat',
+    body: 'Type /seggo-plan and a goal, then /seggo-go. Your AIs work through the tasks side by side, each in its own git worktree.',
   },
   {
-    title: 'Watch, take over, ship',
-    body: 'Follow any AI live, or take a task into your own terminal or IDE. A different AI reviews each task before you merge or publish.',
+    title: 'A different AI reviews it',
+    body: 'Every plan task, every commit of 20 lines or more, or whatever you ask with /seggo-review. Your AI asks before fixing anything.',
   },
 ];
 ---

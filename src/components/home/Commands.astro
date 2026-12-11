@@ -1,0 +1,39 @@
+---
+// The commands Seggo adds to Claude Code and Gemini CLI (Codex: /prompts:<name>).
+// All shipped in the 11 Dec 2026 "Seggo without opening Seggo" build.
+const cmds = [
+  { name: '/seggo', body: 'Lists the commands and suggests the one that fits.' },
+  { name: '/seggo-plan', body: 'Your AI reads the code and drafts small tasks for a goal.' },
+  { name: '/seggo-go', body: 'Runs the drafted plan in the background.' },
+  { name: '/seggo-status', body: 'What every AI and plan is doing now, and reviews waiting.' },
+  { name: '/seggo-review', body: 'A different AI reviews your changes. Findings come back here.' },
+  { name: '/seggo-handoff', body: 'Saves where you are, so another AI carries on. Also takes and finishes plan tasks.' },
+  { name: '/seggo-remember', body: 'Adds a decision to the memory every AI starts with.' },
+];
+---
+<section id="commands" class="section commands" aria-labelledby="cmd-title">
+  <div class="container">
+    <h2 id="cmd-title" class="big-title">Everything from the chat.</h2>
+    <p class="lede center">Turn on shared memory once and these commands appear in Claude Code, Codex and Gemini CLI.</p>
+    <dl class="list">
+      {cmds.map((c) => (
+        <div><dt><code>{c.name}</code></dt><dd>{c.body}</dd></div>
+      ))}
+    </dl>
+    <p class="note">In Codex they start with <code>/prompts:</code>, for example <code>/prompts:seggo-plan</code>.</p>
+  </div>
+</section>
+
+<style>
+  .commands { text-align: center; }
+  .list {
+    margin: 3rem auto 0; max-width: 46rem; text-align: left; border: 1px solid var(--seggo-line);
+    border-radius: var(--seggo-radius-lg); background: var(--seggo-card); overflow: hidden;
+  }
+  .list div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--seggo-line); }
+  .list div:first-child { border-top: 0; }
+  @media (min-width: 640px) { .list div { grid-template-columns: 11rem 1fr; align-items: baseline; } }
+  dt code { font-weight: 600; color: var(--seggo-accent); font-size: 0.95rem; }
+  dd { margin: 0; color: var(--seggo-muted); }
+  .note { margin: 1.25rem 0 0; color: var(--seggo-muted); font-size: 0.925rem; }
+</style>

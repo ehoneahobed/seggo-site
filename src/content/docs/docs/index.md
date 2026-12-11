@@ -9,8 +9,9 @@ project, and check each other's work. You look at the result and add it to
 your project with one click. Nothing changes in your project until you say
 so.
 
-You can do it without leaving your AI: type `/seggo-plan` in Claude Code,
-Codex or Gemini CLI, or ask "what is Seggo doing?". See
+You can do it all without leaving your AI. Seggo runs in the background,
+every session starts with a briefing, and commands like `/seggo-plan`,
+`/seggo-go` and `/seggo-review` work in Claude Code, Codex and Gemini CLI. See
 [Use Seggo from your AI](/docs/plans/in-your-tools/).
 
 Seggo also keeps one shared memory for your AIs. When one stops, because you
@@ -43,7 +44,7 @@ you the first time. [How to open Seggo](/open/) shows what to click.
 | **Plans from a goal** | Seggo turns a goal into tasks and runs them. Pro. |
 | **AIs side by side** | Up to three tasks at once, each AI in its own copy of your project. Pro. |
 | **Watch and take over** | Follow any AI live, or take its task into your own terminal or IDE. |
-| **Cross-review** | One AI checks another's work before you see it. An AI never reviews its own. Pro. |
+| **Cross-review** | One AI checks another's work: plan tasks, your bigger commits, and `/seggo-review` on demand. An AI never reviews its own. Pro. |
 
 Everything is free during early access.
 
