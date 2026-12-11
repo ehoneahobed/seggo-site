@@ -1,23 +1,25 @@
 ---
-// Three steps, in the words a non-developer would use.
+// Three steps, from inside the developer's own tool. All shipped (Dec 11 2026):
+// briefing hooks, /seggo-plan and /seggo-go, plan runner in worktrees,
+// cross-review of tasks, automatic commit reviews and /seggo-review.
 const steps = [
   {
-    title: 'Say what you want',
-    body: 'In plain words. Seggo drafts a plan you can change before anything starts.',
+    title: 'Every session starts briefed',
+    body: 'Turn it on once. Each new session knows the project, what your other AIs did, uncommitted work and any reviews waiting for you.',
   },
   {
-    title: 'Your AIs share it',
-    body: 'Each task goes to an AI with room left, a few at a time. Each works on its own copy, so nobody gets in anyone’s way.',
+    title: 'Plan and run from the chat',
+    body: 'Type /seggo-plan and a goal, then /seggo-go. Your AIs work through the tasks side by side, each in its own git worktree.',
   },
   {
-    title: 'You check, then ship',
-    body: 'Another AI reviews every task first. Keep what you like and publish to GitHub in one click.',
+    title: 'A different AI reviews it',
+    body: 'Every plan task, every commit of 20 lines or more, or whatever you ask with /seggo-review. Your AI asks before fixing anything.',
   },
 ];
 ---
 <section id="how-it-works" class="section how" aria-labelledby="how-title">
   <div class="container">
-    <h2 id="how-title" class="big-title">You set the goal.<br />They do the work.</h2>
+    <h2 id="how-title" class="big-title">Start in your tool.<br />Finish as a team.</h2>
     <ol class="steps">
       {steps.map((s, i) => (
         <li>

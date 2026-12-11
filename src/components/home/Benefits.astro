@@ -1,35 +1,36 @@
 ---
-// What changes for the person. Every line is backed by the app (Dec 2026):
-// per-turn saves through each AI's hooks, shared project memory in Claude Code,
-// Codex, Cursor and Gemini CLI, cross-review before you see a task, work sent
-// to an AI with room left, "Add to this plan", plans kept through a quit.
+// What changes for the developer. Every line is shipped (Dec 11 2026):
+// per-turn saves through each AI's hooks, shared memory in Claude Code, Codex,
+// Gemini CLI and Cursor, cross-review of plan tasks and commits (max 10 a day
+// per AI), work sent to an AI with room left, Watch, Take over, background
+// Seggo from login.
 const main = [
   {
     title: 'Limits stop nothing.',
-    body: 'When one AI runs out, another picks up where it left off. Stop at any moment and you lose one turn at most.',
+    body: 'When one AI runs out, the next session in any other tool picks up where it stopped. Stop at any moment and you lose one turn at most.',
   },
   {
-    title: 'One memory for every AI.',
-    body: 'Your project’s goal and decisions follow you between Claude Code, Codex, Cursor and Gemini CLI. You never explain it twice.',
+    title: 'One memory, every AI.',
+    body: 'Goal, decisions and open work follow you between Claude Code, Codex, Gemini CLI and Cursor. You never explain it twice.',
   },
   {
-    title: 'A second opinion, every time.',
-    body: 'A different AI checks each finished task, and runs your tests, before it reaches you.',
+    title: 'A second opinion on everything.',
+    body: 'Plan tasks and bigger commits get a read-only review by a different AI. No AI reviews its own work, and nothing is fixed without your yes.',
   },
   {
-    title: 'Get what you pay for.',
-    body: 'Work goes to whichever AI has room, so the plans you already pay for get used instead of sitting idle.',
+    title: 'Use every plan you pay for.',
+    body: 'Work goes to whichever AI has room, so your Claude and ChatGPT subscriptions both get used instead of sitting idle.',
   },
   {
-    title: 'Change your mind mid-way.',
-    body: 'New idea? Add it while the work runs. Seggo fits it into the plan.',
+    title: 'Watch, or take over.',
+    body: 'See each AI’s output live, or stop it and carry on in your own terminal or IDE, in the same worktree.',
   },
   {
-    title: 'Quit anytime.',
-    body: 'Close Seggo or restart your Mac. Your plans carry on when you open it again.',
+    title: 'Never open Seggo.',
+    body: 'It starts at login with no window. Plans, reviews and status keep working while you stay in your tools.',
   },
 ];
-const more = ['Several projects at once', 'Publish to GitHub in one click', 'Shows the space it uses, and frees it up'];
+const more = ['Several projects at once', 'Plans survive quits and restarts', 'Publish to GitHub in one click', 'Frees up the space it uses'];
 ---
 <section id="why" class="section why" aria-labelledby="why-title">
   <div class="container">

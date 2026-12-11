@@ -40,6 +40,23 @@ share the project memory, so they can pick up any of the work by hand.
 You can close the window. If you quit Seggo, its AIs stop, and the plan
 carries on where it left off the next time you open Seggo.
 
+## Watch an AI work
+
+On a running task, **Working · Watch** opens a live view of what the AI is
+doing: its output as it arrives and the files it has changed so far. A task
+that failed or stopped shows **What it did** instead.
+
+## Take over a task
+
+To carry on yourself, click **Take over** on a working task, or in Watch.
+Seggo stops the AI and keeps what it changed in the task's copy. The task is
+now yours: Seggo won't restart it, even after a restart of Seggo. Then open
+the copy in the tool you pick, from your own terminal or IDE, with the task as
+the first message.
+
+When you're done, send the task for review, or hand it back to an AI, which
+carries on from the same copy.
+
 ## When it needs you
 
 If a task fails or an AI runs out of room, the task shows **Needs you**,
