@@ -11,8 +11,10 @@ sidebar:
 Its icon also sits in the menu bar, where you can bring the window back or
 quit. **Cmd+W** closes the window and keeps Seggo running; **Cmd+Q** quits.
 
-**Windows:** double-click **seggo.exe** in your Seggo folder. Seggo opens in
-your browser.
+**Windows:** double-click **Seggo.exe** in your Seggo folder, or search for
+**Seggo** in the Start menu. It opens in its own window. Closing the window
+quits Seggo and stops the AIs it started; plans carry on when you open it
+again.
 
 Seggo's pages come from your own computer at `http://127.0.0.1`. Opening it
 again while it runs brings back the same Seggo.
