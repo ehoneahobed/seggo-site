@@ -20,8 +20,8 @@ the same steps as the [first time](/docs/start/install-macos/#the-first-time-ope
 ### Terminal install or Windows
 
 1. Download the newer package and unpack it.
-2. Run the installer again: `sh install.sh` on macOS, or `Install Seggo.cmd`
-   on Windows.
+2. On macOS, run the installer again: `sh install.sh`. On Windows, close
+   Seggo, then replace the files in your Seggo folder with the new ones.
 
 It replaces the program in place and keeps your data and settings.
 

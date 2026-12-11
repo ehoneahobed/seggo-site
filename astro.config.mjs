@@ -38,8 +38,9 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Get started', items: [{ autogenerate: { directory: 'docs/start' } }] },
-        { label: 'Connect your tools', items: [{ autogenerate: { directory: 'docs/tools' } }] },
-        { label: 'Work in parallel', items: [{ autogenerate: { directory: 'docs/parallel' } }] },
+        { label: 'Plans', items: [{ autogenerate: { directory: 'docs/plans' } }] },
+        { label: 'Connect your AIs', items: [{ autogenerate: { directory: 'docs/tools' } }] },
+        { label: 'More control', items: [{ autogenerate: { directory: 'docs/parallel' } }] },
         { label: 'Join the pilot', link: '/download/' },
       ],
     }),

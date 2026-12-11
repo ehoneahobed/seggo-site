@@ -34,7 +34,7 @@ Seggo's data folder:
 
 **Your tool says Seggo is unavailable.** Check the tool is switched **On** for
 that project in **Tools**, then start a new session in the tool. See
-[Connect your tools](/docs/tools/overview/).
+[Connect your AIs](/docs/tools/overview/).
 
 **"Couldn't check right now" under Updates.** That's expected during the
 pilot. See [Update Seggo](/docs/start/update/).

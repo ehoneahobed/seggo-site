@@ -1,0 +1,70 @@
+---
+title: Give Seggo a goal
+description: How Seggo turns a goal into tasks, shares them between your AIs, checks the work, and adds it to your project.
+sidebar:
+  order: 1
+---
+
+## Say what you want
+
+On **Now**, pick the project and write the goal in your own words, such as
+"add a login page with email and Google". Click **Plan it**.
+
+An AI reads your project and writes a short plan: a few tasks, in order,
+each small enough to check. Nothing runs yet.
+
+## Look at the plan first
+
+You can change the plan before it starts:
+
+- **Edit the plan** to reword or remove tasks.
+- **Pick the AI** for a task. Otherwise Seggo gives each task to an AI with
+  room to spare.
+- **Change the goal** if the plan missed the point.
+
+When it looks right, click **Run this plan**.
+
+Today Claude Code and Codex do plan tasks and reviews. Cursor and Gemini CLI
+share the project memory, so they can pick up any of the work by hand.
+
+## While it runs
+
+- Up to three tasks run at once. Each runs in its own copy of your project,
+  so your AIs never get in each other's way, and your own files stay as they
+  are.
+- When a task is done, a different AI checks it. An AI never reviews its own
+  work.
+- The plan card shows each task as Waiting, Working, Being checked, Ready for
+  review or Done.
+
+You can close the window. If you quit Seggo, its AIs stop, and the plan
+carries on where it left off the next time you open Seggo.
+
+## When it needs you
+
+If a task fails or an AI runs out of room, the task shows **Needs you**,
+and **Now** shows a count in the sidebar. You can:
+
+- **Try again** with the same AI;
+- **Give it to** another AI, which starts from the first one's notes;
+- **Skip** it and let the rest carry on.
+
+## Add the work to your project
+
+When tasks are ready, click **Review the work** on the plan card. Each shows what changed and
+what the reviewing AI said. Click **Add to project** to bring a task's work
+into your project. You decide; Seggo never commits or pushes for you.
+
+If the project is on GitHub, **Publish to GitHub** on the plan card pushes
+a branch and opens a pull request, after showing you exactly what it will do.
+
+## After a plan finishes
+
+A finished plan stays on Now, even after a restart. To add more, type in
+**Add an idea to this plan** on its card: Seggo plans just that piece and shows it to you
+before anything runs.
+
+## Stop an AI
+
+**Settings > Your AIs** lists every AI Seggo started and what it's doing.
+**Stop** ends one at once.

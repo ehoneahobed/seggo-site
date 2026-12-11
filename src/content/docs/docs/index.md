@@ -1,49 +1,54 @@
 ---
 title: Seggo docs
-description: How to install Seggo, connect your AI tools, and keep work moving between them.
+description: Give Seggo a goal, and the AIs you already pay for work on it together, on your computer.
 ---
 
-Seggo keeps your work moving between AI coding tools. When one tool stops
-(you switch, it runs out of credits, or you want a second tool on the same
-project), the next one picks up where the first left off instead of starting
-over.
+Give Seggo a goal in your own words. An AI reads your project and turns the
+goal into small tasks. Your AIs share the tasks, each in its own copy of your
+project, and check each other's work. You look at the result and add it to
+your project with one click. Nothing changes in your project until you say
+so.
 
-It runs only on your computer. There's no account, and it shows its pages
-from `http://127.0.0.1`, in the Mac app's own window or your browser. Your history and handoffs stay on your
-computer.
+Seggo also keeps one shared memory for your AIs. When one stops, because you
+switch, it runs out of credits, or you want a second opinion, the next one
+picks up where it left off instead of starting over.
+
+Everything runs on your computer. There's no account, and nothing you work on
+is uploaded.
 
 :::note[Pilot]
-Seggo is in a private **v0.1.0 pilot**. On a Mac it's an app you drag to
-Applications. Windows support is experimental. The builds aren't signed yet,
-so your computer shows a warning the first time. The install pages explain
-what to click.
+Seggo is in early access, free and with no account. On a Mac it's an app you drag to Applications.
+Windows is experimental. The builds aren't signed yet, so your computer warns
+you the first time. [How to open Seggo](/open/) shows what to click.
 :::
 
 ## Get started
 
 1. [Install Seggo](/docs/start/install/) on [macOS](/docs/start/install-macos/)
    or [Windows](/docs/start/install-windows/).
-2. [Open it for the first time](/docs/start/first-run/): the Mac app (or
-   `seggo open`), the guided tour, and turning on your first tool.
-3. [Try a two-tool handoff in 10 minutes](/docs/start/two-tool-handoff/):
-   start a task in Claude Code, stop it partway, and watch Codex carry on.
-4. Later: [update](/docs/start/update/), [uninstall](/docs/start/uninstall/),
-   or [fix a problem and send feedback](/docs/start/troubleshooting/).
+2. [Open it for the first time](/docs/start/first-run/): a short tour, then
+   your first goal.
+3. [Give Seggo a goal](/docs/plans/give-a-goal/): how a plan runs, what to do
+   when it needs you, and how its work reaches your project.
+
+## What's in it
+
+| | |
+| --- | --- |
+| **Handoff and shared memory** | Every AI you connect reads and saves the same project memory, so any of them can carry on another's work. Free. |
+| **Plans from a goal** | Seggo turns a goal into tasks and runs them. Pro. |
+| **AIs side by side** | Up to three tasks at once, each AI in its own copy of your project. Pro. |
+| **Cross-review** | One AI checks another's work before you see it. An AI never reviews its own. Pro. |
+
+Everything is free during early access.
 
 ## Then
 
-- [Connect your tools](/docs/tools/overview/): Claude Code, Codex, Cursor,
+- [Connect your AIs](/docs/tools/overview/): Claude Code, Codex, Cursor,
   Gemini CLI, Antigravity, Claude Desktop, and chat exports.
-- [Work in parallel](/docs/parallel/task-board/): the task board, peer
-  review between tools, task folders, checkpoints and take over.
+- [More control](/docs/parallel/task-board/): the task board under every
+  plan, task folders, checkpoints and take over.
 - [Privacy](/privacy/): what Seggo reads, what it writes, and what it never
   does.
-
-## The short version
-
-| Command | What it does |
-| --- | --- |
-| `seggo open` | Starts Seggo if needed and opens it in your browser. |
-| `seggo --version` | Shows which version you have. |
-| `seggo doctor` | Checks your setup and shows where Seggo keeps its files. |
-| `seggo feedback` | Prints a report to send with a bug, with no history in it. |
+- Later: [update](/docs/start/update/), [uninstall](/docs/start/uninstall/),
+  or [fix a problem and send feedback](/docs/start/troubleshooting/).

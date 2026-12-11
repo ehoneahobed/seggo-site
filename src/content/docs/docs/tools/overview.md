@@ -1,5 +1,5 @@
 ---
-title: Connect your tools
+title: Connect your AIs
 description: What Seggo reads from each AI tool, what turning a tool on changes, and how to undo it.
 sidebar:
   order: 1
