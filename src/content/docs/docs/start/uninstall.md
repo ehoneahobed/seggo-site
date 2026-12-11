@@ -37,13 +37,10 @@ Run the uninstaller from the folder you unpacked when you installed:
   sh uninstall.sh
   ```
 
-- Windows (PowerShell):
+- Windows: in Seggo, open **Settings**, undo its changes under **What Seggo
+  changed**, then delete the Seggo folder.
 
-  ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
-  ```
-
-The uninstaller:
+The macOS uninstaller:
 
 - checks with `seggo doctor` that nothing is still on;
 - removes the program and the PATH entry the installer added;
