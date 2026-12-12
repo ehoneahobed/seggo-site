@@ -70,7 +70,13 @@ and **Now** shows a count in the sidebar. You can:
 
 When tasks are ready, click **Review the work** on the plan card. Each shows what changed and
 what the reviewing AI said. Click **Add to project** to bring a task's work
-into your project. You decide; Seggo never commits or pushes for you.
+into your project. You decide what goes in, and nothing is published until you
+choose to.
+
+Each AI works in a copy made from your project's git history. So before each
+task starts, Seggo commits your latest work on your computer. You see which
+files before you press Run, and files that look like they hold a secret are
+left out.
 
 If the project is on GitHub, **Publish to GitHub** on the plan card pushes
 a branch and opens a pull request, after showing you exactly what it will do.
