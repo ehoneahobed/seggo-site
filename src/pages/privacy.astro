@@ -11,7 +11,8 @@ const toc = [
   ['reads', 'What Seggo reads and writes'],
   ['never', 'What Seggo never does'],
   ['masking', 'Secret masking'],
-  ['internet', 'The one internet request'],
+  ['internet', 'Update checks'],
+  ['other-computers', 'Your other computers'],
   ['changes', 'What Seggo changed and Undo'],
   ['feedback', 'Send feedback'],
   ['your-tools', 'Your AI tools'],
@@ -19,7 +20,7 @@ const toc = [
 ---
 <Base
   title="Privacy: your history stays on your computer · Seggo"
-  description="Where Seggo keeps your data, what it reads, what it never does, and the one optional internet request it can make."
+  description="Where Seggo keeps your data, what it reads, what it never does, and the few things that can go online, each off until you choose it."
 >
   <section class="phero">
     <div class="container">
@@ -27,13 +28,13 @@ const toc = [
       <h1>Your history stays on your computer.</h1>
       <p class="lede">
         Seggo runs only on your computer. There's no account, and it shows its pages from
-        <code>http://127.0.0.1</code>, in the Mac app's own window or your browser. Nothing is uploaded.
+        <code>http://127.0.0.1</code>, in the Mac app's own window or your browser. Nothing is uploaded unless you ask for it.
       </p>
       <ul class="facts">
         <li><strong>No account</strong><span>Nothing to sign up for.</span></li>
-        <li><strong>No upload</strong><span>History and handoffs stay on your computer.</span></li>
+        <li><strong>No Seggo cloud</strong><span>We never receive your code, history or handoffs.</span></li>
         <li><strong>Read-only</strong><span>Your tools' history is read, never changed.</span></li>
-        <li><strong>Off by default</strong><span>The only internet request is an update check you turn on.</span></li>
+        <li><strong>Off by default</strong><span>Update checks and saving for your other computers wait until you turn them on.</span></li>
       </ul>
     </div>
   </section>
@@ -45,7 +46,7 @@ const toc = [
     </nav>
 
     <div class="pcontent">
-      <PrivacySection id="where" title="Where your data lives" intro="Seggo keeps everything in its own folders on your computer. You don't need administrator rights, and nothing is stored anywhere else.">
+      <PrivacySection id="where" title="Where your data lives" intro="Seggo keeps everything in its own folders on your computer. You don't need administrator rights, and nothing is stored anywhere else unless you turn on Continue on my other computers.">
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col"></th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
@@ -82,7 +83,7 @@ const toc = [
 
       <PrivacySection id="never" title="What Seggo never does">
         <ul class="never">
-          <li><strong>Upload anything.</strong> There's no account and no server of ours. Your history and handoffs are never sent anywhere.</li>
+          <li><strong>Send us your work.</strong> There's no account and no server of ours. Your work goes online only when you click Publish or turn on <a href="#other-computers">Continue on my other computers</a>, and then only to your own repository.</li>
           <li><strong>Listen beyond your computer.</strong> Seggo's pages are served only on <code>127.0.0.1</code>. It refuses any other address, and its pages load nothing from the internet.</li>
           <li><strong>Change a tool's files without a preview.</strong> Every change to a tool's settings or a project's rules file is shown first and written only after you confirm.</li>
           <li><strong>Start tools on its own.</strong> Seggo opens a tool only when you click Open, after you've allowed it once, and shows exactly what will run first. That setting is off by default.</li>
@@ -102,7 +103,7 @@ const toc = [
         </ul>
       </PrivacySection>
 
-      <PrivacySection id="internet" title="The one internet request" intro="Seggo can tell you when a newer version is out. This is the only request it ever makes to another computer, and it makes none unless you turn it on.">
+      <PrivacySection id="internet" title="Update checks" intro="Seggo can tell you when a newer version is out. It doesn't look by itself unless you turn it on.">
         <ul>
           <li>It's <strong>off</strong> until you switch on <strong>Check for new versions</strong> in <strong>Workspace settings &gt; Updates</strong>.</li>
           <li>When on, while Seggo is open it asks GitHub at most once a day which version is newest, and also when you press <strong>Check now</strong>.</li>
@@ -110,6 +111,30 @@ const toc = [
           <li>If there's a newer version, Seggo shows a banner. It never downloads or installs anything itself.</li>
         </ul>
         <p>Details are in <a href="/docs/start/update/">Update Seggo</a>.</p>
+      </PrivacySection>
+
+      <PrivacySection id="other-computers" title="Continue on my other computers" intro="Off for every project until you turn it on, on each computer. It saves your unfinished work to that project's own private online repository, never to us.">
+        <CheckList
+          yesTitle="Saved there"
+          yes={[
+            'Your current branch, with unfinished changes and commits you haven\'t published.',
+            'The project\'s notes and open task titles.',
+            'Where the work stopped, and the titles of your latest chats.',
+            'The name of each computer.',
+          ]}
+          noTitle="Never sent"
+          no={[
+            'New or changed password files such as .env.',
+            'Your sign-ins.',
+            'Your full chats.',
+          ]}
+        />
+        <ul>
+          <li>Everyone who can open that repository could read what is saved. A repository GitHub says is public is refused.</li>
+          <li>It uses your own git sign-in, and your branches and pull requests don't change.</li>
+          <li>When you turn it off, you can also remove what that computer saved online.</li>
+        </ul>
+        <p>See <a href="/docs/parallel/other-computers/">Continue on your other computers</a>.</p>
       </PrivacySection>
 
       <PrivacySection id="changes" title="What Seggo changed and Undo" intro="Every change Seggo makes to your setup is listed in one place, each with Undo.">
@@ -147,7 +172,7 @@ const toc = [
 
       <PrivacySection id="your-tools" title="Your AI tools have their own privacy">
         <p>
-          Seggo stays on your computer, but the AI tools you connect it to are separate products. When a
+          Seggo runs on your computer, but the AI tools you connect it to are separate products. When a
           tool reads a handoff or project context through Seggo, that tool sends it to its own model, as it
           does with anything else in your session. Check each tool's own privacy terms for what happens there.
         </p>

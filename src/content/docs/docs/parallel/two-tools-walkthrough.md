@@ -48,4 +48,4 @@ When the form task looks good, open **Ready to merge**. Find its row under **Rea
 
 Both rows now sit under **Already merged**. Choose **Clean up merged folders…**, check the list of folders it will remove and keep, and confirm. Seggo only removes folders whose branch is fully merged and has nothing uncommitted.
 
-Seggo never pushes. When you're happy with main, push it yourself.
+Seggo never publishes your branches on its own. When you're happy with main, push it yourself.

@@ -48,8 +48,7 @@ When it's on:
 
 - While Seggo is open, it asks GitHub at most once a day which version is
   newest, and also when you press **Check now**.
-- This is the only request Seggo ever makes to another computer. It makes
-  none while the setting is off.
+- While the setting is off, Seggo doesn't look by itself.
 - The request sends no cookies, no account, and nothing about you or your
   work.
 - If a newer version is out, a banner says "New version available", with a

@@ -43,4 +43,4 @@ Before anything happens, Seggo shows exactly which folders it will remove and wh
 
 ## Merging is always your call
 
-Seggo never pushes. Merging happens only when you click **Merge into main**, even when tools may mark tasks Done or review one another. When you're ready to share the work, push main yourself.
+Seggo never publishes your branches on its own. Merging happens only when you click **Merge into main**, even when tools may mark tasks Done or review one another. When you're ready to share the work, push main yourself.

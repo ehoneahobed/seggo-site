@@ -18,8 +18,9 @@ Seggo also keeps one shared memory for your AIs. When one stops, because you
 switch, it runs out of credits, or you want a second opinion, the next one
 picks up where it left off instead of starting over.
 
-Everything runs on your computer. There's no account, and nothing you work on
-is uploaded.
+Everything runs on your computer. There's no account, and no Seggo cloud.
+Your work goes online only when you choose to publish it or to
+[continue on your other computers](/docs/parallel/other-computers/).
 
 :::note[Pilot]
 Seggo is in early access, free and with no account. On a Mac it's an app you drag to Applications.
